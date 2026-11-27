@@ -1,0 +1,635 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dobrinov/jsonme/main/me/schema/v1.json",
+  "basics": {
+    "name": "Deyan Dobrinov",
+    "label": "Team lead at Dext",
+    "image": "https://avatars.githubusercontent.com/u/996877?v=4",
+    "summary": "I am a software developer with more than 14 years of professional experience. In the past several years I am mostly working on Ruby/Rails web projects. I believe that every complex problem has a simple solution, which could be found if you understand where the complexity comes from. I enjoy doing that. I like good UX, and I fight for it.",
+    "location": {
+      "city": "Sofia",
+      "country": "Bulgaria"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "dobrinov",
+        "url": "https://github.com/dobrinov"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "dobrinov",
+        "url": "https://www.linkedin.com/in/dobrinov/"
+      }
+    ]
+  },
+  "headline": "I find the simple solution hiding inside complex systems.",
+  "facts": [
+    {
+      "value": "19 yrs",
+      "label": "shipping software since 2007, at SAP, Funding Circle and Dext, where I now report to the CTO."
+    },
+    {
+      "value": "UX & UI",
+      "label": "I love great UI and UX, and I fight for it: in specs, in code review, down to the last pixel."
+    },
+    {
+      "value": "Payments",
+      "label": "Dext's payments system, built from the first commit: supplier and payroll runs, strong customer authentication."
+    },
+    {
+      "value": "8 products",
+      "label": "shipped in 2026 with coding agents; 5 of them in Rust, in one month."
+    }
+  ],
+  "expertise": {
+    "engineering": [
+      {
+        "name": "Making complex systems simple",
+        "proof": "Search rebuilt on Elasticsearch · a monolith split into a service",
+        "detail": "At Dext, replaced an over-complex PostgreSQL search with Elasticsearch, so the app became a thin layer around a search engine. Extracted manual data extraction from the monolith into its own service through incremental releases."
+      },
+      {
+        "name": "Fighting for great UX",
+        "proof": "Dext's main app rebuilt in React · [Symtrail](https://apps.apple.com/app/symtrail/id6782177088), an iOS app in 20 languages · Wunderkind, Shape and Circle",
+        "detail": "Good UX rarely survives a deadline on its own, so I argue for it: when we plan, when we review, and on the final screen. I design and build the interfaces of my own products, Wunderkind, Symtrail, Shape and Circle, and send back anything that's off by a pixel. One in twenty of my prompts is a screenshot with one line about what is wrong."
+      },
+      {
+        "name": "Shipping risky change safely",
+        "proof": "Front-end rewrite with no incremental release, team of 8",
+        "detail": "Moved Dext’s main app to React + TypeScript on a new GraphQL API and rolled it out with a low amount of risk."
+      },
+      {
+        "name": "Payments and financial data",
+        "proof": "Built Dext's payments service · OCR tables, bank statements, invoices · P2P lending",
+        "detail": "Table extraction from OCR data, transaction and line-item flows and PDF splitting at Dext. Technical-debt work at Funding Circle, a peer-to-peer lending platform."
+      },
+      {
+        "name": "Leading and mentoring",
+        "proof": "Teams of up to 8 · can mentor 14 technologies",
+        "detail": "Team lead for 2 engineers and 1 QA, then development lead reporting to the CTO. Can mentor in Ruby, Rails, TypeScript, React, GraphQL, PostgreSQL and 8 more."
+      }
+    ],
+    "ai": [
+      {
+        "name": "At work, I review every line agents write",
+        "proof": "At Dext, no agent-written change merges until I have read the diff line by line",
+        "detail": "Agents draft; I review. I open the branch in a diff viewer, comment on specific lines and hand the comments back until the change is one I would have written myself. Side projects can move fast; production code at work does not skip this step.",
+        "aiPractice": {
+          "owned": "Every line that merges at work",
+          "verifiedBy": [
+            "Line-by-line review in a diff viewer",
+            "Tests"
+          ]
+        }
+      },
+      {
+        "name": "Products AI agents can operate safely",
+        "proof": "Approval gates, read-only modes and untrusted-input handling in Investor, Trace and Circle",
+        "detail": "Agents read freely but every write waits for the person. Secrets stay on the machine: Circle drives Chromium over a private pipe instead of the open debugging port, and Trace strips visitor text before an agent reads it.",
+        "aiPractice": {
+          "verifiedBy": [
+            "Approval before every write",
+            "Read-only modes",
+            "Rust test suites"
+          ]
+        }
+      },
+      {
+        "name": "Hard software with coding agents",
+        "proof": "Schema and Shape: 54k lines of Rust in a month, signed releases on 3 operating systems",
+        "detail": "Hand-written SQL and Rails parsers, a layered graph layout with routed edges, and a three-way merge so diagrams live in git. Both ship skills that let other agents use them.",
+        "aiPractice": {
+          "verifiedBy": [
+            "196 core tests",
+            "Release smoke tests on 5 targets",
+            "Browser end-to-end tests"
+          ]
+        }
+      },
+      {
+        "name": "Reviving hand-built code with AI",
+        "proof": "Wunderkind: Elo engine written by hand in 2025, grown with agents and live in 2026",
+        "detail": "The core I wrote by hand set the rules; agents built the question bank, duels, leagues and parent reports around it.",
+        "aiPractice": {
+          "verifiedBy": [
+            "728 RSpec examples",
+            "Playwright end-to-end specs"
+          ]
+        }
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "title": "A front-end rewrite with no incremental release",
+      "hook": "Led 8 people moving Dext’s main app to React, TypeScript and GraphQL, then shipped it in one go.",
+      "where": "Dext",
+      "when": "Reports to the CTO",
+      "tags": [
+        "leadership",
+        "depth"
+      ],
+      "problem": "Dext’s main application needed a new front-end stack, and a big part of it had to be rewritten. Incremental releases were not possible.",
+      "did": "Led a team of 8. We rewrote a large part of the app in React + TypeScript on a newly created GraphQL API.",
+      "outcome": "Rolled out with a low amount of risk.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "GraphQL",
+        "Ruby on Rails"
+      ],
+      "evidence": []
+    },
+    {
+      "title": "Dext's payments system, from the first commit",
+      "hook": "The most complex thing I have built: Dext customers pay suppliers and payroll from the bills Dext already reads.",
+      "where": "Dext",
+      "when": "Reports to the CTO",
+      "tags": [
+        "depth",
+        "leadership"
+      ],
+      "problem": "Dext read the bills its customers had to pay, but the paying happened somewhere else. Moving real money meant bank accounts, batch transfers and strong customer authentication on every payment.",
+      "did": "I started the payments service in December 2024 and wrote about half of its 773 commits: accounts with a banking partner, batch payment runs to suppliers, strong customer authentication for every payment and withdrawal, fees, and webhooks that keep both sides in sync. In the main app I added payroll payment runs, payroll CSV import and reconciliation through Xero bank feeds.",
+      "outcome": "In production in Dext: supplier and payroll payment runs, fees, withdrawals, and reconciliation through Xero bank feeds.",
+      "stack": [
+        "Ruby on Rails",
+        "Sidekiq",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "Wunderkind: an adaptive maths coach, by hand and then with agents",
+      "hook": "Wrote the Elo engine by hand in 2025, then grew it into a live platform with agents in 2026.",
+      "where": "Wunderkind",
+      "tags": [
+        "product",
+        "ai"
+      ],
+      "problem": "Practice only helps when the questions are neither too easy nor too hard for that child.",
+      "did": "I wrote an Elo engine that aims each child at a 70% success rate, calibrates new students and widens its search when the bank runs short. After a nine-month pause I revived it with coding agents: an authored question bank up to grade 12, live duels with matchmaking, leagues and a weekly report to parents.",
+      "outcome": "Live at wunderkind.bg with 728 tests. Output per commit grew from about 65 to about 367 lines after the revival.",
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Claude Code"
+      ],
+      "evidence": [
+        {
+          "url": "https://wunderkind.bg/",
+          "label": "wunderkind.bg"
+        }
+      ]
+    }
+  ],
+  "work": [
+    {
+      "name": "Dext",
+      "position": "Team lead",
+      "scope": "Reports to the CTO",
+      "url": "https://www.dext.com/",
+      "startDate": "2016-05",
+      "summary": "I report directly to the CTO and lead a small team on projects that improve system design: strategic refactoring and major upgrades.",
+      "highlights": [
+        "Implementation of an internal CSS design library"
+      ]
+    },
+    {
+      "name": "Dext",
+      "position": "Team lead",
+      "url": "https://www.dext.com/",
+      "startDate": "2016-05",
+      "summary": "My team was 2 software engineers and 1 QA, responsible for the application I had worked on as an engineer.",
+      "highlights": [
+        "Improved the data extraction capabilities of the application",
+        "Replaced custom search implementation with Elasticsearch"
+      ]
+    },
+    {
+      "name": "Dext",
+      "position": "Software engineer",
+      "url": "https://www.dext.com/",
+      "startDate": "2016-05",
+      "summary": "I worked for a while on Dext's main product and then my main goal became to extract part of it which was dealing with manual (done by people) data extraction into a separate service.",
+      "highlights": [
+        "Extracted part of a monolithic application into a service"
+      ]
+    },
+    {
+      "name": "Funding Circle",
+      "position": "Software engineer",
+      "url": "https://www.fundingcircle.com/",
+      "startDate": "2015-03",
+      "endDate": "2016-05",
+      "summary": "I was part of a team which was dealing with legacy code. My main responsibilities were refactoring old code and investigating and fixing production issues.",
+      "highlights": [
+        "Prototype of a monitoring system",
+        "Migration from Resque to Sidekiq"
+      ]
+    },
+    {
+      "name": "Secret",
+      "position": "Frontend engineer",
+      "url": "https://www.secret.de/",
+      "startDate": "2011-10",
+      "endDate": "2015-03",
+      "summary": "I was one of the two frontend engineers working on the project. I was mostly interacting with Rails view/controller code + the javascript and css of the application.",
+      "highlights": [
+        "Implementation of gamification features"
+      ]
+    },
+    {
+      "name": "SAP",
+      "position": "Software engineer",
+      "url": "https://www.sap.com/",
+      "startDate": "2007-04",
+      "endDate": "2011-10",
+      "summary": "SAP AG is one of the biggest producers of enterprice software in the world. Most of the time there I was responsible for the tooling required for the internationalization of an application server (NetWeaver) developed by the company.",
+      "highlights": [
+        "Migration of an internal knowledge base system from MediaWiki to Confluence"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Wireframe",
+      "description": "LoFi prototypes instead of specs, for Claude Code. Type /sketch and a brief, and Claude builds a clickable wireframe with seeded test users you can sign in as. Teammates comment on any element and the agent changes the screen while they watch; the agreed wireframe then becomes the input for the spec and the HiFi design.",
+      "url": "https://dobrinov.github.io/wireframe/",
+      "startDate": "2026-11",
+      "vibecoded": true,
+      "tagline": "Clickable LoFi prototypes instead of specs, for Claude Code.",
+      "icon": "icons/wireframe.svg",
+      "problem": "Specs are long and nobody reads them. Teams agree on the words and then disagree on the screens.",
+      "solves": "Claude builds a clickable LoFi prototype, you iterate cheaply with comments, and the agreed wireframe becomes the input for the spec and the HiFi screens.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/wireframe"
+        }
+      ]
+    },
+    {
+      "name": "LLM Tactics",
+      "description": "A map of how people actually use LLMs. Each contributor's own assistant reads their history, names the habits it finds and sends them in without anything that identifies anyone. The site shows which habits and tools are common, by country and over time.",
+      "url": "https://llmtactics.com/",
+      "startDate": "2026-11",
+      "vibecoded": true
+    },
+    {
+      "name": "Trace",
+      "description": "Web analytics for the agentic era. An analyst agent turns how people use a site into improvement insights tied to its KPIs, each insight copies out as a prompt for a coding agent, and once the change ships Trace measures whether it worked. Written in Rust.",
+      "url": "https://github.com/dobrinov/tracetells",
+      "startDate": "2026-10",
+      "vibecoded": true
+    },
+    {
+      "name": "Investor",
+      "description": "A local-first investment planner: double-entry books, scenario projections and tax reporting, with an MCP server so an AI assistant can read the books and record changes you approve. Everything stays in one encrypted .invest file. Rust compiled to WebAssembly, with a desktop app.",
+      "url": "https://dobrinov.github.io/investor/",
+      "startDate": "2026-10",
+      "vibecoded": true,
+      "tagline": "Plan, track and rehearse your investing decisions, in your browser.",
+      "icon": "https://dobrinov.github.io/investor/favicon.svg",
+      "problem": "Broker apps show what you own, not what a trade will cost you in fees and tax, or where it leaves you in 20 years. And most planners want your data on their server.",
+      "solves": "Imports your broker statements into real books, lets you try a trade before you make it, and follows your goals with a range of outcomes. Everything stays in one encrypted file you keep.",
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://dobrinov.github.io/investor/app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/investor"
+        }
+      ]
+    },
+    {
+      "name": "Circle",
+      "description": "An open-source, Arc-style browser built in Rust on Chromium (CEF), with spaces, a command bar, split view and an MCP server for AI agents.",
+      "url": "https://dobrinov.github.io/circle/",
+      "startDate": "2026-10",
+      "vibecoded": true,
+      "tagline": "A calm, sidebar-first browser in the spirit of Arc.",
+      "icon": "https://dobrinov.github.io/circle/assets/icon.png",
+      "problem": "Tabs pile up, browsers compete for your attention, and your AI agent cannot drive the browser you actually use.",
+      "solves": "Spaces, Spotlight, split view and docked DevTools, built in Rust on Chromium, with an MCP server for AI agents. Open source.",
+      "links": [
+        {
+          "label": "Download",
+          "url": "https://github.com/dobrinov/circle/releases/latest"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/circle"
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "description": "One board for a whole project: mindmaps, kanban boards, timelines, screen sketches and decisions, kept as a plain-text file in the repo. A board copies out as a Markdown spec for a coding agent to build from. Rust compiled to WebAssembly.",
+      "url": "https://dobrinov.github.io/shape/",
+      "startDate": "2026-10",
+      "vibecoded": true,
+      "tagline": "One board for the whole project, kept up to date by your AI.",
+      "icon": "https://dobrinov.github.io/shape/favicon.svg",
+      "problem": "Ideas, plans, decisions and timelines end up scattered across docs, boards and chats, and nobody keeps them in sync.",
+      "solves": "Mindmaps, plans, timelines, wireframes, decisions and slides on one board, sorted by the AI you already pay for. It is plain text in your repository.",
+      "links": [
+        {
+          "label": "Try it",
+          "url": "https://dobrinov.github.io/shape/app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/shape"
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "description": "Interactive ER diagrams and visual git diffs for Postgres, MySQL, SQLite and Rails schemas, plus a design mode that turns sketched changes into a spec an agent implements. One Rust engine compiled to WebAssembly runs the CLI, the browser viewer and embeddable diagrams.",
+      "url": "https://dobrinov.github.io/schema/",
+      "startDate": "2026-09",
+      "vibecoded": true,
+      "tagline": "Interactive ER diagrams and visual git diffs for your database schema.",
+      "icon": "https://dobrinov.github.io/schema/favicon.svg",
+      "problem": "A big structure.sql or schema.rb is a wall of text, and a migration in a pull request is a wall of SQL. Nobody can see how the tables fit together, or what a change really does.",
+      "solves": "Draws the schema as a diagram you can focus on, and shows every migration as a picture of what was added, removed or changed. Postgres, MySQL, SQLite and Rails.",
+      "links": [
+        {
+          "label": "Try it",
+          "url": "https://dobrinov.github.io/schema/app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/schema"
+        }
+      ]
+    },
+    {
+      "name": "Lurepedia",
+      "description": "A moderated community wiki for fishing lures, with a review queue for edits and look-alike detection for photos. Discontinued: it did not get traffic, and without visitors the crowdsourcing idea could not work.",
+      "startDate": "2026-06",
+      "endDate": "2026-11",
+      "vibecoded": true
+    },
+    {
+      "name": "Symtrail",
+      "description": "A private symptom diary for children on the App Store: offline, no account, 20 languages, and a PDF report for the paediatrician.",
+      "url": "https://apps.apple.com/app/symtrail/id6782177088",
+      "startDate": "2026-06",
+      "vibecoded": true
+    },
+    {
+      "name": "Dzhambaz",
+      "description": "A Chrome extension that shows the real market price of a car on Bulgarian listing sites.",
+      "url": "https://dobrinov.github.io/dzhambaz/",
+      "startDate": "2026-03",
+      "vibecoded": true
+    },
+    {
+      "name": "Wunderkind",
+      "description": "Daily math practice for kids in grades 1 to 12, with an explanation after every mistake.",
+      "url": "https://wunderkind.bg/",
+      "startDate": "2025-04",
+      "pausedDate": "2025-11",
+      "revivedDate": "2026-08",
+      "revival": "Grew it into a full platform: an authored question bank up to grade 12, preparation for the national exams and competitions like Kangaroo, teacher and parent roles, duels, and a weekly report to parents."
+    },
+    {
+      "name": "{me}",
+      "description": "JsonMe is a web application allowing software engineers to maintain a resume in json format and keep it in their Github/Gitlab profile. The CV that you are looking at the moment is generated with it.",
+      "url": "https://dobrinov.github.io/jsonme/",
+      "startDate": "2021-09",
+      "pausedDate": "2022-12",
+      "revivedDate": "2026-10",
+      "revival": "Rebuilt as {me}: a static CV and blog that developers keep in their own repo and publish with a GitHub Action.",
+      "tagline": "A CV and blog that live in your own repository.",
+      "icon": "https://dobrinov.github.io/jsonme/favicon.svg",
+      "problem": "A PDF CV cannot show how you actually work, and CV sites keep your data on their platform.",
+      "solves": "Turns me.json and a folder of Markdown posts into a CV and blog, published by a GitHub Action. No server, no account. This site is built with it.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/jsonme"
+        }
+      ]
+    },
+    {
+      "name": "Textstandup",
+      "description": "Web application for text based stand-ups. I was not happy with the efficiency of the stand-up meetings so I started doing them in a text form in my team. This was working well so I wrote a web application for this. More about the motivation behind the project could be found here - https://medium.com/@ddobrinov/text-based- stand-ups-de741fa6c724.",
+      "url": "https://www.textstandup.com/",
+      "startDate": "2019-08",
+      "endDate": "2020-06"
+    },
+    {
+      "name": "DEV wanted",
+      "description": "This was a website for jobs offering a referral bonus. Unfortunately it was more difficult than I expected to collect them and I was not able to use my main marketing channel (Facebook Ads), because it turned out that advertising jobs is considered as discrimination when you target based on age, gender, etc.",
+      "url": "https://www.devwanted.com/",
+      "startDate": "2018-05",
+      "endDate": "2018-06"
+    },
+    {
+      "name": "Carpass",
+      "description": "Vehicle history for Bulgarian drivers: insurance, inspections, taxes and tyres in one log, with reminders before documents expire. Built and ran it alone from 2016 to 2020; 3000+ people used it.",
+      "url": "https://www.carpass.bg/",
+      "startDate": "2016-03",
+      "endDate": "2020-08"
+    }
+  ],
+  "education": [
+    {
+      "institution": "New Bulgarian University",
+      "url": "https://nbu.bg/",
+      "area": "Informatics",
+      "startDate": "2008-10",
+      "endDate": "2011-05"
+    },
+    {
+      "institution": "Sofia University",
+      "url": "https://www.uni-sofia.bg/",
+      "area": "Applied mathematics",
+      "startDate": "2006-10",
+      "endDate": "2008-05"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Can mentor",
+      "keywords": [
+        "Ruby",
+        "Ruby on Rails",
+        "Typescript",
+        "GraphQL",
+        "React",
+        "PostgreSQL",
+        "SASS",
+        "HTML",
+        "Storybook",
+        "Git",
+        "Javascript",
+        "Tailwind CSS",
+        "CoffeeScript",
+        "Cypress"
+      ]
+    },
+    {
+      "name": "Working knowledge",
+      "keywords": [
+        "Bash",
+        "Elasticsearch",
+        "Redis",
+        "Backbone.js",
+        "PHP",
+        "Clojure",
+        "Java"
+      ]
+    }
+  ],
+  "meta": {
+    "me": {
+      "listed": true,
+      "aiEraStart": "2025-11",
+      "domains": [
+        "Accounting",
+        "Document extraction",
+        "Lending"
+      ],
+      "plausible": "https://stats.aparatnata.com/js/pa-DpF21XOvOBN0nOOPPnjUD.js",
+      "tools": [
+        "Wireframe",
+        "{me}",
+        "Schema",
+        "Investor",
+        "Shape",
+        "Circle"
+      ]
+    }
+  },
+  "llms": {
+    "source": "2,081 of my prompts to Claude Code, Sep–Oct 2026",
+    "patterns": [
+      {
+        "name": "Brain-dump the spec",
+        "goal": "planning",
+        "how": "When I start something new, I write everything I know in one long prompt: what it is for, who uses it, what it must and must not do.",
+        "achieves": "The model starts from my intent instead of a generic version of the idea."
+      },
+      {
+        "name": "Pseudocode as the prompt",
+        "goal": "planning",
+        "how": "When I already know the logic, I write the signature, data shape or if/then steps and let the model fill in the code.",
+        "achieves": "The code follows my design, not the one the model would have picked."
+      },
+      {
+        "name": "A concrete example",
+        "goal": "planning",
+        "how": "When a behaviour is ambiguous, I describe one real scenario step by step.",
+        "achieves": "The model builds for the case that matters and I can check the result against it."
+      },
+      {
+        "name": "Add one more constraint",
+        "goal": "planning",
+        "how": "When an answer is close but not right, I resend the prompt with the one sentence that was missing.",
+        "achieves": "A precise result without starting the conversation over."
+      },
+      {
+        "name": "Defer scope",
+        "goal": "planning",
+        "how": "I say what to leave for later (\"for now\", \"skip\", \"we will extend later\").",
+        "achieves": "Small increments that ship, instead of one change that does everything."
+      },
+      {
+        "name": "Pick up where I left off",
+        "goal": "planning",
+        "how": "After an interruption I ask the model where we are and what is left.",
+        "achieves": "I switch between projects without losing the thread."
+      },
+      {
+        "name": "Steer by naming code",
+        "goal": "building",
+        "how": "I name the exact function, class or variable to rename, move or inline.",
+        "achieves": "The structure and naming I want, without writing the change myself."
+      },
+      {
+        "name": "Cut it back",
+        "goal": "building",
+        "how": "Once something works, I ask to inline single-use code, remove indirection and comments, or start over if it got too complex.",
+        "achieves": "Code a person can read and maintain, not just code that passes."
+      },
+      {
+        "name": "Let the model decide",
+        "goal": "building",
+        "how": "For choices that are cheap to change, I tell the model to decide and keep going.",
+        "achieves": "My attention goes to the decisions that matter."
+      },
+      {
+        "name": "Use my own tools",
+        "goal": "building",
+        "how": "I point the model at tools I built, like Schema and Shape, to visualise a database or a flow.",
+        "achieves": "A picture of the system we both work from."
+      },
+      {
+        "name": "Ask why first",
+        "goal": "reviewing",
+        "how": "Before I accept a change, I ask why it is needed, where it is used and whether something simpler would do.",
+        "achieves": "I understand every line I ship and catch code that should not exist."
+      },
+      {
+        "name": "Push back with an alternative",
+        "goal": "reviewing",
+        "how": "When I disagree, I say so and describe what I want instead.",
+        "achieves": "Design decisions stay mine."
+      },
+      {
+        "name": "Review the diff myself",
+        "goal": "reviewing",
+        "how": "At work I always review what agents write: I open the branch in a diff viewer, comment on lines and hand the comments back to the model.",
+        "achieves": "Nothing merges that I have not read."
+      },
+      {
+        "name": "Make it test itself",
+        "goal": "reviewing",
+        "how": "I make the model test its work in a real browser, or send role-played agents (engineers, a child, a CTO) to try it and critique it.",
+        "achieves": "Bugs and product gaps found before I look."
+      },
+      {
+        "name": "Screenshot plus one line",
+        "goal": "reviewing",
+        "how": "For UI problems, I attach a screenshot and write one sentence about what is wrong.",
+        "achieves": "Precise visual feedback in seconds."
+      },
+      {
+        "name": "Triage by number",
+        "goal": "reviewing",
+        "how": "When the model lists issues or options, I reply with the numbers to fix, skip or decide.",
+        "achieves": "Quick decisions on many items at once."
+      },
+      {
+        "name": "Pass on outside feedback",
+        "goal": "reviewing",
+        "how": "I paste reviews from people and other tools and ask the model to act on them.",
+        "achieves": "Feedback turns into changes the same day."
+      },
+      {
+        "name": "Explain it simply",
+        "goal": "research",
+        "how": "When I meet unfamiliar code or an option I do not understand, I ask for a plain explanation with an example.",
+        "achieves": "I learn the parts of the system I did not write."
+      },
+      {
+        "name": "Write prompts for other models",
+        "goal": "operating",
+        "how": "I ask one model to write the prompt for another tool or session.",
+        "achieves": "Context moves between tools without me retyping it."
+      },
+      {
+        "name": "Git by one-liners",
+        "goal": "operating",
+        "how": "I hand git chores to the model in short commands: commit, squash, fold, cherry-pick, push.",
+        "achieves": "A clean history without the busywork."
+      }
+    ],
+    "gap": "I rarely put every constraint in the first prompt or ask for a plan first: 48 prompts resend the previous one with one more sentence, and only about 15 ask for a plan before code."
+  }
+}

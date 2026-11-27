@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Old addresses move to the new ones:
+  //   /diagram/… is now /shape/…
+  //   /me/… was the CV's own site; the CV, blog and posts now live at the root
+  (function () {
+    var p = location.pathname, to = null;
+    if (/^\/diagram(\/|$)/.test(p)) to = p.replace(/^\/diagram/, "/shape");
+    else if (/^\/me(\/|$)/.test(p)) to = p.replace(/^\/me/, "") || "/";
+    if (to) location.replace(to + location.search + location.hash);
+  })();
+  try { var t = localStorage.getItem("me-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<title>Not found · Deyan Dobrinov</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/me.css">
+</head>
+<body>
+<header class="bar wrap"><a class="who-link" href="/"><img class="avatar" src="/avatar.jpg" alt="" width="64" height="64"><span class="who-name">Deyan Dobrinov</span></a><nav class="site-tabs" aria-label="Site"><a href="/">Me</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a></nav><span class="actions"></span></header>
+<main class="blog wrap">
+<header><p class="eyebrow">404</p><h1>Nothing here.</h1></header>
+<p style="margin: 24px 0 0; font-size: 18px; color: var(--body)">Try <a href="/">my CV</a>, <a href="/tools/">my tools</a> or <a href="/blog/">the blog</a>.</p>
+</main>
+</body>
+</html>
