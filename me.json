@@ -252,6 +252,27 @@
   ],
   "projects": [
     {
+      "name": "Tweak",
+      "description": "A Chrome extension that puts Claude Code in the browser. Click any element of your running app and ask which component renders it and how it works, or hand the agent a task: it edits the repo and branch serving the page, the page reloads, and the comment resolves. A small local bridge drives the Claude Code CLI, and each mode gets only the tools it needs.",
+      "url": "https://dobrinov.github.io/tweak/",
+      "startDate": "2026-11",
+      "vibecoded": true,
+      "tagline": "Your coding agent, directly in the browser.",
+      "icon": "https://dobrinov.github.io/tweak/favicon.svg",
+      "problem": "You can see what is wrong on the screen, but not where it lives in the code. Describing UI to an agent in a terminal is slow and vague.",
+      "solves": "Point at the element and ask which component renders it, how it works, or what to change. Claude Code finds the code, edits it, and your page reloads.",
+      "links": [
+        {
+          "label": "Try the demo",
+          "url": "https://dobrinov.github.io/tweak/#demo"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/tweak"
+        }
+      ]
+    },
+    {
       "name": "Wireframe",
       "description": "LoFi prototypes instead of specs, for Claude Code. Type /sketch and a brief, and Claude builds a clickable wireframe with seeded test users you can sign in as. Teammates comment on any element and the agent changes the screen while they watch; the agreed wireframe then becomes the input for the spec and the HiFi design.",
       "url": "https://dobrinov.github.io/wireframe/",
@@ -499,6 +520,7 @@
       "tools": [
         "Wireframe",
         "{me}",
+        "Tweak",
         "Schema",
         "Investor",
         "Shape",
