@@ -273,6 +273,27 @@
       ]
     },
     {
+      "name": "Roadmap",
+      "description": "Gantt chart software for planning your team's work. Goals, initiatives and their phases (spike, build, external waits, beta, GA) sit on one timeline, stored in plain-text .plan files. Drag bars to move dates, or tell Claude what changed and preview the result before applying. Flags plan health issues, keeps a full revision history, rolls team plans into a company view, and presents or exports to HTML, SVG and PNG. For Mac and Windows.",
+      "url": "https://dobrinov.github.io/roadmap/",
+      "startDate": "2026-11",
+      "vibecoded": true,
+      "tagline": "Gantt chart software for planning your team's work.",
+      "icon": "https://dobrinov.github.io/roadmap/icon.svg",
+      "problem": "Ticket-tracker timelines are too rigid for real plans: spikes, builds, waits on other teams, beta and GA don't fit on one line, and every date change means clicking through forms.",
+      "solves": "Lay out each initiative's phases on one line, link what depends on what, and move dates by dragging or by telling Claude. Plans are plain files anyone on the team can open.",
+      "links": [
+        {
+          "label": "Download",
+          "url": "https://github.com/dobrinov/roadmap/releases/latest"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/roadmap"
+        }
+      ]
+    },
+    {
       "name": "Wireframe",
       "description": "LoFi prototypes instead of specs, for Claude Code. Type /sketch and a brief, and Claude builds a clickable wireframe with seeded test users you can sign in as. Teammates comment on any element and the agent changes the screen while they watch; the agreed wireframe then becomes the input for the spec and the HiFi design.",
       "url": "https://dobrinov.github.io/wireframe/",
@@ -520,6 +541,7 @@
       "tools": [
         "Wireframe",
         "{me}",
+        "Roadmap",
         "Tweak",
         "Schema",
         "Investor",
