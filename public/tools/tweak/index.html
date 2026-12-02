@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweak: your coding agent, directly in the browser</title>
+<meta name="description" content="A Chrome extension for Claude Code. Point at any part of your running app, ask which component renders it and how it works, or hand the agent a task.">
+<link rel="canonical" href="https://dobrinov.github.io/tools/tweak/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tweak">
+<meta property="og:url" content="https://dobrinov.github.io/tools/tweak/">
+<meta property="og:title" content="Tweak: your coding agent, directly in the browser">
+<meta property="og:description" content="Point at any part of your running app. Ask which component renders it and how it works, or hand Claude Code a task. It finds the code, makes the change, and your page reloads.">
+<meta property="og:image" content="https://dobrinov.github.io/tools/tweak/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Tweak logo: a green comment pin on a dark tile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
+<link rel="stylesheet" href="./tweak.css">
+<style>html, body { margin: 0; background: #f7f7f5; }</style>
+<script async src="https://stats.aparatnata.com/js/pa-zE3FX2-dSPfOZd0o7s65P.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+</head>
+<body>
+<div id="tour"></div>
+<noscript>Tweak is a Chrome extension that puts Claude Code in the browser. <a href="https://github.com/dobrinov/tweak">Get it on GitHub</a>.</noscript>
+<script type="module">
+  import tweakTour from './tweak.tour.js';
+  tweakTour('#tour').start();
+</script>
+</body>
+</html>

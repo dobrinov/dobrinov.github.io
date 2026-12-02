@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schema: see your database schema, and how it changes</title>
+<meta name="description" content="Interactive ER diagrams and visual git diffs for Postgres structure.sql, MySQL dumps, SQLite schemas and Rails schema.rb files. Rust + WebAssembly. CLI, browser viewer, embeddable diagrams and AI agent skills.">
+<link rel="canonical" href="https://dobrinov.github.io/tools/schema/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dobrinov.github.io/tools/schema/">
+<meta property="og:site_name" content="schema">
+<meta property="og:title" content="schema: see your database schema, and how it changes">
+<meta property="og:description" content="Interactive ER diagrams and visual git diffs for Postgres structure.sql, MySQL dumps, SQLite schemas and Rails schema.rb files. Rust + WebAssembly.">
+<meta property="og:image" content="https://dobrinov.github.io/tools/schema/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="schema: see your Postgres schema, and how it changes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
+<link rel="stylesheet" href="./schema.css">
+<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.aparatnata.com/js/pa-vpEP-87AN5QhZeviK1ZS9.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+</head>
+<body>
+<div id="tour"></div>
+<noscript>schema draws your database schema as an interactive ER diagram and shows every migration as a visual diff. <a href="https://dobrinov.github.io/schema/app/">Try it in your browser</a> or <a href="https://github.com/dobrinov/schema">get it on GitHub</a>.</noscript>
+<script type="module">
+  import schemaTour from './schema.tour.js';
+  schemaTour('#tour').start();
+</script>
+</body>
+</html>

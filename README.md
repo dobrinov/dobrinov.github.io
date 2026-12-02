@@ -7,7 +7,11 @@ My CV, tools and blog, published with [{me}](https://github.com/dobrinov/jsonme/
 - `icons/` and other images are published as they are; `public/` is copied to the root of the site (the 404 page with the old-address redirects, Google's verification file, the `/me/` redirect).
 - Every push to `master` rebuilds the site with the Action in `.github/workflows/publish.yml`. GitHub: **Settings → Pages → Source: GitHub Actions**.
 
-The tools themselves (`/shape/`, `/schema/`, `/investor/`, …) are separate repositories with their own Pages sites.
+Each tool's landing page lives here, at `/tools/<tool>/` (`public/tools/<tool>/`): a guided product tour made with [Landing](https://github.com/dobrinov/landing). Each page is an `index.html`, a `<tool>.tour.js` that builds a fake screen of the tool and its slides, and a stylesheet for the parts of the screen the kit doesn't have. They all load the library from `public/tools/_landing/`, a copy you refresh with `scripts/sync-landing.sh [path to landing]` (default `../landingpage`); don't edit it here.
+
+The tools' apps and downloads stay in their own repositories (`/shape/app/`, `/schema/app/`, GitHub releases, …).
+
+Migrated: Roadmap, Wireframe, Tweak, Schema, Investor, Shape and Circle. {me} is the exception: it keeps its own page at /jsonme/.
 
 Check the site locally without publishing:
 
@@ -16,3 +20,5 @@ git clone --depth 1 https://github.com/dobrinov/jsonme.git /tmp/jsonme
 node /tmp/jsonme/me/src/build.mjs --check                                         # validate me.json
 node /tmp/jsonme/me/src/build.mjs --out _site --site-url https://dobrinov.github.io # build, then open _site/index.html
 ```
+
+The tours are ES modules, so open them through a server, not from the file system: `npx serve public`, then `/tools/roadmap/`.

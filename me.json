@@ -254,11 +254,11 @@
     {
       "name": "Tweak",
       "description": "A Chrome extension that puts Claude Code in the browser. Click any element of your running app and ask which component renders it and how it works, or hand the agent a task: it edits the repo and branch serving the page, the page reloads, and the comment resolves. A small local bridge drives the Claude Code CLI, and each mode gets only the tools it needs.",
-      "url": "https://dobrinov.github.io/tweak/",
+      "url": "https://dobrinov.github.io/tools/tweak/",
       "startDate": "2026-11",
       "vibecoded": true,
       "tagline": "Your coding agent, directly in the browser.",
-      "icon": "https://dobrinov.github.io/tweak/favicon.svg",
+      "icon": "tools/tweak/favicon.svg",
       "problem": "You can see what is wrong on the screen, but not where it lives in the code. Describing UI to an agent in a terminal is slow and vague.",
       "solves": "Point at the element and ask which component renders it, how it works, or what to change. Claude Code finds the code, edits it, and your page reloads.",
       "links": [
@@ -275,11 +275,11 @@
     {
       "name": "Roadmap",
       "description": "Gantt chart software for planning your team's work. Goals, initiatives and their phases (spike, build, external waits, beta, GA) sit on one timeline, stored in plain-text .plan files. Drag bars to move dates, or tell Claude what changed and preview the result before applying. Flags plan health issues, keeps a full revision history, rolls team plans into a company view, and presents or exports to HTML, SVG and PNG. For Mac and Windows.",
-      "url": "https://dobrinov.github.io/roadmap/",
+      "url": "https://dobrinov.github.io/tools/roadmap/",
       "startDate": "2026-11",
       "vibecoded": true,
       "tagline": "Gantt chart software for planning your team's work.",
-      "icon": "https://dobrinov.github.io/roadmap/icon.svg",
+      "icon": "tools/roadmap/icon.svg",
       "problem": "Ticket-tracker timelines are too rigid for real plans: spikes, builds, waits on other teams, beta and GA don't fit on one line, and every date change means clicking through forms.",
       "solves": "Lay out each initiative's phases on one line, link what depends on what, and move dates by dragging or by telling Claude. Plans are plain files anyone on the team can open.",
       "links": [
@@ -296,11 +296,11 @@
     {
       "name": "Wireframe",
       "description": "LoFi prototypes instead of specs, for Claude Code. Type /sketch and a brief, and Claude builds a clickable wireframe with seeded test users you can sign in as. Teammates comment on any element and the agent changes the screen while they watch; the agreed wireframe then becomes the input for the spec and the HiFi design.",
-      "url": "https://dobrinov.github.io/wireframe/",
+      "url": "https://dobrinov.github.io/tools/wireframe/",
       "startDate": "2026-11",
       "vibecoded": true,
       "tagline": "Clickable LoFi prototypes instead of specs, for Claude Code.",
-      "icon": "icons/wireframe.svg",
+      "icon": "tools/wireframe/icon.svg",
       "problem": "Specs are long and nobody reads them. Teams agree on the words and then disagree on the screens.",
       "solves": "Claude builds a clickable LoFi prototype, you iterate cheaply with comments, and the agreed wireframe becomes the input for the spec and the HiFi screens.",
       "links": [
@@ -327,11 +327,11 @@
     {
       "name": "Investor",
       "description": "A local-first investment planner: double-entry books, scenario projections and tax reporting, with an MCP server so an AI assistant can read the books and record changes you approve. Everything stays in one encrypted .invest file. Rust compiled to WebAssembly, with a desktop app.",
-      "url": "https://dobrinov.github.io/investor/",
+      "url": "https://dobrinov.github.io/tools/investor/",
       "startDate": "2026-10",
       "vibecoded": true,
       "tagline": "Plan, track and rehearse your investing decisions, in your browser.",
-      "icon": "https://dobrinov.github.io/investor/favicon.svg",
+      "icon": "tools/investor/favicon.svg",
       "problem": "Broker apps show what you own, not what a trade will cost you in fees and tax, or where it leaves you in 20 years. And most planners want your data on their server.",
       "solves": "Imports your broker statements into real books, lets you try a trade before you make it, and follows your goals with a range of outcomes. Everything stays in one encrypted file you keep.",
       "links": [
@@ -348,11 +348,11 @@
     {
       "name": "Circle",
       "description": "An open-source, Arc-style browser built in Rust on Chromium (CEF), with spaces, a command bar, split view and an MCP server for AI agents.",
-      "url": "https://dobrinov.github.io/circle/",
+      "url": "https://dobrinov.github.io/tools/circle/",
       "startDate": "2026-10",
       "vibecoded": true,
       "tagline": "A calm, sidebar-first browser in the spirit of Arc.",
-      "icon": "https://dobrinov.github.io/circle/assets/icon.png",
+      "icon": "tools/circle/icon.png",
       "problem": "Tabs pile up, browsers compete for your attention, and your AI agent cannot drive the browser you actually use.",
       "solves": "Spaces, Spotlight, split view and docked DevTools, built in Rust on Chromium, with an MCP server for AI agents. Open source.",
       "links": [
@@ -369,11 +369,11 @@
     {
       "name": "Shape",
       "description": "One board for a whole project: mindmaps, kanban boards, timelines, screen sketches and decisions, kept as a plain-text file in the repo. A board copies out as a Markdown spec for a coding agent to build from. Rust compiled to WebAssembly.",
-      "url": "https://dobrinov.github.io/shape/",
+      "url": "https://dobrinov.github.io/tools/shape/",
       "startDate": "2026-10",
       "vibecoded": true,
       "tagline": "One board for the whole project, kept up to date by your AI.",
-      "icon": "https://dobrinov.github.io/shape/favicon.svg",
+      "icon": "tools/shape/icon.svg",
       "problem": "Ideas, plans, decisions and timelines end up scattered across docs, boards and chats, and nobody keeps them in sync.",
       "solves": "Mindmaps, plans, timelines, wireframes, decisions and slides on one board, sorted by the AI you already pay for. It is plain text in your repository.",
       "links": [
@@ -390,11 +390,11 @@
     {
       "name": "Schema",
       "description": "Interactive ER diagrams and visual git diffs for Postgres, MySQL, SQLite and Rails schemas, plus a design mode that turns sketched changes into a spec an agent implements. One Rust engine compiled to WebAssembly runs the CLI, the browser viewer and embeddable diagrams.",
-      "url": "https://dobrinov.github.io/schema/",
+      "url": "https://dobrinov.github.io/tools/schema/",
       "startDate": "2026-09",
       "vibecoded": true,
       "tagline": "Interactive ER diagrams and visual git diffs for your database schema.",
-      "icon": "https://dobrinov.github.io/schema/favicon.svg",
+      "icon": "tools/schema/favicon.svg",
       "problem": "A big structure.sql or schema.rb is a wall of text, and a migration in a pull request is a wall of SQL. Nobody can see how the tables fit together, or what a change really does.",
       "solves": "Draws the schema as a diagram you can focus on, and shows every migration as a picture of what was added, removed or changed. Postgres, MySQL, SQLite and Rails.",
       "links": [
