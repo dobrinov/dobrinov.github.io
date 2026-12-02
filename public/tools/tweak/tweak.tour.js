@@ -6,7 +6,7 @@
 import { tour, ui, h, svg } from '../_landing/index.js';
 
 const REPO = 'https://github.com/dobrinov/tweak';
-const DEMO = 'https://dobrinov.github.io/tweak/#demo';
+const DEMO = 'https://dobrinov.github.io/tweak/demo/';
 const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10141d"/><path d="M32 15a17 17 0 0 1 0 34H19.5a4.5 4.5 0 0 1-4.5-4.5V32a17 17 0 0 1 17-17z" fill="#3fb950"/></svg>';
 
 const CART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
