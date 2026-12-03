@@ -157,6 +157,7 @@
 .sc-term-out { margin-top: 4px; }
 .sc-term u, .sc-claude u { color: #79c0ff; }
 .sc-claude-out { display: flex; flex-direction: column; margin-top: 8px; }
+.sc-risks { display: flex; flex-direction: column; margin-top: 8px; }
 .sc-claude-out b { margin: 8px 0 2px; color: #ffffff; font-weight: 600; }
 .sc-claude-out b:first-child { margin-top: 0; }
 .sc-link { margin-top: 8px; }

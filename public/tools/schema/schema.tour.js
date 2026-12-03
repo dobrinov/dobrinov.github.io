@@ -276,9 +276,10 @@ const claude = () => ui.terminal({ title: 'Claude Code · ~/code/tasks', id: 'sc
     ui.termLine('tasks.priority       integer → smallint', { mark: '~', tone: 'warn' }),
     ui.termLine('comments.edited_at   column dropped', { mark: '−', tone: 'err' }),
     ui.termLine('index_comments_on_parent_id', { mark: '−', tone: 'err' }),
-    h('b', { id: 'sc-risks' }, 'Risks'),
-    ui.termLine('comments.parent_id FK no longer has an index', { mark: '•' }),
-    ui.termLine('dropping edited_at loses data – backfill first?', { mark: '•' }),
+    h('div', { class: 'sc-risks', id: 'sc-risks' },
+      h('b', null, 'Risks'),
+      ui.termLine('comments.parent_id FK no longer has an index', { mark: '•' }),
+      ui.termLine('dropping edited_at loses data – backfill first?', { mark: '•' })),
     ui.termLine(['Visual diff → ', h('u', null, 'http://127.0.0.1:5491/')], { tone: 'muted' })),
 ]);
 // Embed: a docs page with a diagram in it

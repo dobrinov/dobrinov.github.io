@@ -281,7 +281,7 @@ export default function wireframeTour(target) {
       .type('#wf-brief', '/sketch an airline booking flow where travellers pick their seats', { speed: 30 })
       .wait(400)
       .show('#wf-b0').wait(500).show('#wf-b1').wait(500).show('#wf-b2').wait(500).show('#wf-b3').wait(600).show('#wf-b4').wait(300).show('#wf-b5')
-      .note('#wf-b4', { place: 'bottom', body: 'Takes a few minutes for real: 6 screens and 6 users, ready to click.' }))
+      .note('#wf-b5', { place: 'bottom', body: 'Takes a few minutes for real: 6 screens and 6 users, ready to click.' }))
     .slide({
       name: 'Build', color: '#3f3f46', focus: ['#wf-pax', '#wf-map'],
       title: 'Working, not pictures',
