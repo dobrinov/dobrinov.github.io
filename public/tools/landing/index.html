@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing: product tours that end on the action you want</title>
+<meta name="description" content="Landing is a dependency-free JavaScript library for full-screen guided product tours, built from fake screens you script in code. Skippable, keyboard friendly, light and dark.">
+<link rel="canonical" href="https://dobrinov.github.io/tools/landing/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dobrinov.github.io/tools/landing/">
+<meta property="og:site_name" content="Landing">
+<meta property="og:title" content="Landing: product tours that end on the action you want">
+<meta property="og:description" content="A dependency-free JavaScript library for full-screen guided product tours, built from fake screens you script in code. Skippable, keyboard friendly, light and dark.">
+<meta property="og:image" content="https://dobrinov.github.io/tools/landing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
+<link rel="stylesheet" href="./landing.css">
+<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+</head>
+<body>
+<div id="tour"></div>
+<noscript>Landing is a JavaScript library for full-screen guided product tours. Get it on <a href="https://github.com/dobrinov/landing">GitHub</a>.</noscript>
+<script type="module">
+  import landingTour from './landing.tour.js';
+  landingTour('#tour').start();
+</script>
+</body>
+</html>

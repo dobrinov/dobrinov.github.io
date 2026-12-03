@@ -367,6 +367,23 @@
       ]
     },
     {
+      "name": "Landing",
+      "description": "A dependency-free JavaScript library for full-screen guided product tours. You script fake screens of your product in code; the visitor steps through one idea per slide, can skip ahead at any time, and always ends on the call to action. Every tool landing page on this site is made with it.",
+      "url": "https://dobrinov.github.io/tools/landing/",
+      "startDate": "2026-12",
+      "vibecoded": true,
+      "tagline": "Turn your landing page into a product tour.",
+      "icon": "tools/landing/icon.svg",
+      "problem": "Landing pages describe a product with a headline, a demo video few people play and six feature boxes, so visitors leave without seeing what it does.",
+      "solves": "A full-screen tour of a fake, scriptable copy of your product: one idea per slide, nothing forced, and every path ends on the one thing you want people to do.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dobrinov/landing"
+        }
+      ]
+    },
+    {
       "name": "Shape",
       "description": "One board for a whole project: mindmaps, kanban boards, timelines, screen sketches and decisions, kept as a plain-text file in the repo. A board copies out as a Markdown spec for a coding agent to build from. Rust compiled to WebAssembly.",
       "url": "https://dobrinov.github.io/tools/shape/",
@@ -546,7 +563,8 @@
         "Schema",
         "Investor",
         "Shape",
-        "Circle"
+        "Circle",
+        "Landing"
       ]
     }
   },
