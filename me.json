@@ -498,23 +498,23 @@
     {
       "name": "{me}",
       "description": "JsonMe is a web application allowing software engineers to maintain a resume in json format and keep it in their Github/Gitlab profile. The CV that you are looking at the moment is generated with it.",
-      "url": "https://dobrinov.github.io/jsonme/",
+      "url": "https://dobrinov.github.io/tools/jsonme/",
       "startDate": "2021-09",
       "pausedDate": "2022-12",
       "revivedDate": "2026-10",
       "revival": "Rebuilt as {me}: a static CV and blog that developers keep in their own repo and publish with a GitHub Action.",
       "tagline": "A CV and blog that live in your own repository.",
-      "icon": "https://dobrinov.github.io/jsonme/favicon.svg",
+      "icon": "tools/jsonme/icon.svg",
       "problem": "A PDF CV cannot show how you actually work, and CV sites keep your data on their platform.",
       "solves": "Turns me.json and a folder of Markdown posts into a CV and blog, published by a GitHub Action. No server, no account. This site is built with it.",
       "links": [
         {
           "label": "View",
-          "url": "https://dobrinov.github.io/jsonme/"
+          "url": "https://dobrinov.github.io/tools/jsonme/"
         },
         {
           "label": "Install",
-          "url": "https://dobrinov.github.io/jsonme/#start"
+          "url": "https://dobrinov.github.io/tools/jsonme/#install"
         },
         {
           "label": "GitHub",
