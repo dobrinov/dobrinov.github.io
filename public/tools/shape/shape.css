@@ -221,6 +221,13 @@
 .sh-branch { padding: 2px 7px; border-radius: 6px; background: var(--lt-chip); font-family: var(--lt-mono); font-size: 11px; color: var(--lt-text-3); }
 .sh-text .lk-code-line.is-added { background: rgba(34, 197, 94, .16); }
 
+/* an agent editing the board file, over the canvas */
+.sh-term.lk-terminal { inset: auto; left: 50%; top: 50%; z-index: 8; width: 760px; min-height: 260px; transform: translate(-50%, -50%); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: lt-rise .3s ease both; }
+.sh-term .lk-terminal-body { padding: 18px 22px; }
+.sh-term-call .lk-term-mark { color: #a78bfa; }
+.sh-term-diff { margin: 2px 0 4px 20px; padding-left: 12px; border-left: 2px solid rgba(255, 255, 255, .1); }
+.sh-term-diff[hidden] { display: none; }
+
 /* overlays stay above the board, even while the tour lights them up */
 .sh-app .sh-canvas > .sh-panel, .sh-app .sh-canvas > .sh-rethink { z-index: 6; }
 .sh-app .sh-canvas > .sh-persp, .sh-app .sh-canvas > .sh-text { z-index: 5; }

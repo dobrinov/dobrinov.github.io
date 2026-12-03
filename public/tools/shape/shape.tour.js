@@ -282,6 +282,16 @@ const textPanel = () => h('div', { class: 'sh-text', id: 'sh-text', hidden: true
   h('div', { class: 'sh-text-head' }, h('b', null, 'board.shape'), h('span', { class: 'sh-branch' }, 'main ← add-pdf'), ui.spacer(), h('span', { class: 'sh-diff-add' }, '+2'), h('span', { class: 'sh-diff-del' }, '−0')),
   ui.code(TEXT, { id: 'sh-text-code' }));
 
+// Plain text: an agent reads what a branch changed in the board file
+const agentTerminal = () => ui.terminal({ title: 'Claude Code · ~/code/shape', id: 'sh-term', class: 'sh-term', hidden: true }, [
+  ui.termInput('', { prompt: '›', id: 'sh-term-ask' }),
+  ui.termLine('git diff main -- board.shape', { mark: '●', id: 'sh-term-1', hidden: true, class: 'sh-term-call' }),
+  h('div', { class: 'sh-term-diff', id: 'sh-term-2', hidden: true },
+    ui.termLine(' 8 +    pdf: Export to PDF', { tone: 'ok' }),
+    ui.termLine('17 +  2026-10-24: First outside user', { tone: 'ok' })),
+  ui.termLine('Two additions: Export to PDF in this week’s to-dos, and Oct 24 on the timeline.', { mark: '✓', id: 'sh-term-3', hidden: true }),
+]);
+
 // ——— The editor ———
 
 function app() {
@@ -308,7 +318,7 @@ function app() {
       h('div', { class: 'sh-zoom' }, h('span', null, '−'), h('b', null, '63%'), h('span', null, '+')),
       h('span', { class: 'sh-ai', id: 'sh-ai' }, ic('spark', 22)),
       addPanel(), askPanel(), threadCard(), rethinkBar(), promptPanel()),
-    perspMenu());
+    perspMenu(), agentTerminal());
 }
 
 // The board is laid out 1540 wide: 1440 of board plus 50 on each side, where the tour's ‹ › arrows sit.
@@ -505,11 +515,16 @@ export default function shapeTour(target) {
       .unnote()
       .note('#sh-prompt-code [data-line="20"]', { place: 'left', body: 'Open comments become questions, not guesses.' }))
     .slide({
-      name: 'Plain text', color: '#52525b', focus: ['#sh-text', '#sh-kanban', '#sh-timeline'],
+      name: 'Plain text', color: '#52525b', focus: ['#sh-term', '#sh-text', '#sh-kanban', '#sh-timeline'],
       title: 'Your board is a text file in your repo',
       body: 'One statement per line: write it by hand, draw it in the editor, or let an agent change a few lines. It diffs and merges like code, so collaboration is commits and pull requests.',
     }, (s) => s
       .hide('#sh-prompt')
+      .show('#sh-term').wait(300)
+      .type('#sh-term-ask', 'What did the add-pdf branch change on the board?', { speed: 28 })
+      .wait(300)
+      .show('#sh-term-1').wait(500).show('#sh-term-2').wait(500).show('#sh-term-3').wait(1400)
+      .hide('#sh-term')
       .set('#sh-canvas', { add: 'has-text' })
       .show('#sh-text')
       .set('#sh-text-code [data-line="8"], #sh-text-code [data-line="17"]', { add: 'is-added' })
