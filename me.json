@@ -263,8 +263,12 @@
       "solves": "Point at the element and ask which component renders it, how it works, or what to change. Claude Code finds the code, edits it, and your page reloads.",
       "links": [
         {
-          "label": "Try the demo",
-          "url": "https://dobrinov.github.io/tweak/demo/"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/tweak/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/tweak/#install"
         },
         {
           "label": "GitHub",
@@ -284,8 +288,12 @@
       "solves": "Lay out each initiative's phases on one line, link what depends on what, and move dates by dragging or by telling Claude. Plans are plain files anyone on the team can open.",
       "links": [
         {
-          "label": "Download",
-          "url": "https://github.com/dobrinov/roadmap/releases/latest"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/roadmap/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/roadmap/#install"
         },
         {
           "label": "GitHub",
@@ -304,6 +312,14 @@
       "problem": "Specs are long and nobody reads them. Teams agree on the words and then disagree on the screens.",
       "solves": "Claude builds a clickable LoFi prototype, you iterate cheaply with comments, and the agreed wireframe becomes the input for the spec and the HiFi screens.",
       "links": [
+        {
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/wireframe/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/wireframe/#install"
+        },
         {
           "label": "GitHub",
           "url": "https://github.com/dobrinov/wireframe"
@@ -336,8 +352,12 @@
       "solves": "Imports your broker statements into real books, lets you try a trade before you make it, and follows your goals with a range of outcomes. Everything stays in one encrypted file you keep.",
       "links": [
         {
-          "label": "Open the app",
-          "url": "https://dobrinov.github.io/investor/app/"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/investor/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/investor/#get-investor"
         },
         {
           "label": "GitHub",
@@ -357,8 +377,12 @@
       "solves": "Spaces, Spotlight, split view and docked DevTools, built in Rust on Chromium, with an MCP server for AI agents. Open source.",
       "links": [
         {
-          "label": "Download",
-          "url": "https://github.com/dobrinov/circle/releases/latest"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/circle/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/circle/#download"
         },
         {
           "label": "GitHub",
@@ -378,6 +402,14 @@
       "solves": "A full-screen tour of a fake, scriptable copy of your product: one idea per slide, nothing forced, and every path ends on the one thing you want people to do.",
       "links": [
         {
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/landing/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/landing/#get-landing"
+        },
+        {
           "label": "GitHub",
           "url": "https://github.com/dobrinov/landing"
         }
@@ -395,8 +427,12 @@
       "solves": "Mindmaps, plans, timelines, wireframes, decisions and slides on one board, sorted by the AI you already pay for. It is plain text in your repository.",
       "links": [
         {
-          "label": "Try it",
-          "url": "https://dobrinov.github.io/shape/app/"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/shape/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/shape/#get-shape"
         },
         {
           "label": "GitHub",
@@ -416,8 +452,12 @@
       "solves": "Draws the schema as a diagram you can focus on, and shows every migration as a picture of what was added, removed or changed. Postgres, MySQL, SQLite and Rails.",
       "links": [
         {
-          "label": "Try it",
-          "url": "https://dobrinov.github.io/schema/app/"
+          "label": "View",
+          "url": "https://dobrinov.github.io/tools/schema/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/tools/schema/#install"
         },
         {
           "label": "GitHub",
@@ -468,6 +508,14 @@
       "problem": "A PDF CV cannot show how you actually work, and CV sites keep your data on their platform.",
       "solves": "Turns me.json and a folder of Markdown posts into a CV and blog, published by a GitHub Action. No server, no account. This site is built with it.",
       "links": [
+        {
+          "label": "View",
+          "url": "https://dobrinov.github.io/jsonme/"
+        },
+        {
+          "label": "Install",
+          "url": "https://dobrinov.github.io/jsonme/#start"
+        },
         {
           "label": "GitHub",
           "url": "https://github.com/dobrinov/jsonme"

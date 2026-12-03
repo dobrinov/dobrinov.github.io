@@ -166,16 +166,11 @@
 .wf-th-links { display: flex; gap: 12px; font-size: 12px; }
 .wf-th-links u.is-hover { color: var(--agent); }
 
-/* the terminal */
-.wf-term-wrap { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: var(--paper); }
-.wf-term { width: 820px; border-radius: 12px; background: #1c1c1a; color: #e9e7e0; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); overflow: hidden; }
-.wf-term-bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px; background: #2a2a27; color: #a8a69e; font: 12px var(--lt-mono); }
-.wf-term-body { min-height: 300px; padding: 18px 20px; font: 14px/1.8 var(--lt-mono); }
-.wf-term-line { animation: lt-rise .2s ease both; }
-.wf-term-line.is-d { color: #a8a69e; }
-.wf-term-line.is-ok { color: #86efac; }
-.wf-p { color: #f59e0b; }
-.wf-caret { display: inline-block; width: 8px; height: 16px; margin-left: 2px; vertical-align: -3px; background: #e9e7e0; animation: lk-blink 1s steps(1) infinite; }
+/* the terminal: its own window over the whole screen, browser bar included */
+.wf-desk { position: absolute; inset: 0; }
+.wf-term-wrap { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: var(--lt-ground); }
+.wf-term.lk-terminal { position: relative; inset: auto; width: 860px; height: 400px; }
+.wf-term .lk-terminal-body { padding: 22px 26px; font-size: 15px; }
 
 /* the host site */
 .wf-host { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; background: var(--white); animation: lt-rise .3s ease both; }
@@ -243,7 +238,6 @@
 .wf-app .wf-stage > .wf-panel { z-index: 8; }
 .wf-app .wf-stage > .wf-host, .wf-app .wf-stage > .wf-lib { z-index: 11; }
 .wf-app .wf-stage > .wf-md { z-index: 12; }
-.wf-app .wf-stage > .wf-term-wrap { z-index: 13; }
 .wf-app .wf-stage > .wf-cmode, .wf-app .wf-stage > .wf-pin { z-index: 10; }
 .wf-host > .wf-log { z-index: 3; }
 

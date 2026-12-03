@@ -151,13 +151,13 @@ const threadsPanel = () => h('div', { class: 'wf-panel lk-region', id: 'wf-threa
 // ——— Other screens the tour visits ———
 
 // Brief: Claude Code in a terminal
-const BUILD = [['d', '◇ Planning 6 screens · 4 collections · 6 users'], ['d', '◇ Seeding: empty, traveller, booker, gold, support, fare-expired'], ['d', '◇ Writing WIREFRAME.md: brief, assumptions, screens'], ['d', '◇ Building with the wf library · lint passed'], ['ok', '✓ Running at http://localhost:4321'], ['d', '◇ Listening for comments…']];
+const BUILD = [['◇', 'Planning 6 screens · 4 collections · 6 users'], ['◇', 'Seeding: empty, traveller, booker, gold, support, fare-expired'], ['◇', 'Writing WIREFRAME.md: brief, assumptions, screens'], ['◇', 'Building with the wf library · lint passed'], ['✓', 'Running at http://localhost:4321', 'ok'], ['◇', 'Listening for comments…']];
+// The terminal is its own window on the desk, not a page in the browser, so it covers the whole screen.
 const terminal = () => h('div', { class: 'wf-term-wrap', id: 'wf-term-wrap', hidden: true },
-  h('div', { class: 'wf-term lk-region', id: 'wf-term' },
-    h('div', { class: 'wf-term-bar' }, h('span', { class: 'lk-browser-dots' }, h('i'), h('i'), h('i')), h('span', null, 'Claude Code · ~/Wireframes')),
-    h('div', { class: 'wf-term-body' },
-      h('div', { class: 'wf-term-line' }, h('span', { class: 'wf-p' }, '›'), ' ', h('span', { id: 'wf-brief' }), h('i', { class: 'wf-caret' })),
-      BUILD.map(([c, t], k) => h('div', { class: 'wf-term-line is-' + c, id: 'wf-b' + k, hidden: true }, t)))));
+  ui.terminal({ title: 'Claude Code · ~/Wireframes', id: 'wf-term', class: 'wf-term' }, [
+    ui.termInput('', { prompt: '›', id: 'wf-brief' }),
+    BUILD.map(([mark, t, tone], k) => ui.termLine(t, { mark, tone: tone || 'muted', id: 'wf-b' + k, hidden: true })),
+  ]));
 
 // Embedded: the airline's existing site, mocked, with the new seat picker in an iframe
 const hostPage = () => h('div', { class: 'wf-host', id: 'wf-host', hidden: true },
@@ -218,18 +218,19 @@ function app() {
       h('span', { class: 'wf-cmode', id: 'wf-cmode', hidden: true }, 'Click anything to comment · Esc to stop'),
       h('span', { class: 'wf-pin', id: 'wf-pin', hidden: true }, '3'),
       composer(), thread(), threadsPanel(), switcher(), toolbar(),
-      hostPage(), libraryPage(), mdPanel(), terminal()),
+      hostPage(), libraryPage(), mdPanel()),
   ]);
 }
+const desk = () => h('div', { class: 'wf-desk' }, app(), terminal());
 
 // The prototype needs about 640px of height (seat map plus the wf toolbar). On a short, wide stage
 // (a laptop window) it is laid out wider, so it gets that height when it is scaled to fit.
 function screen() {
   const vw = typeof innerWidth === 'number' ? innerWidth : 1440;
   const vh = typeof innerHeight === 'number' ? innerHeight : 900;
-  if (vw < 700) return ui.scaled(app(), { width: 1100 });
+  if (vw < 700) return ui.scaled(desk(), { width: 1100 });
   const stageW = vw - 34, stageH = Math.max(vh - 84, 300);
-  return ui.scaled(app(), { width: Math.max(1360, Math.ceil(660 * stageW / stageH)) });
+  return ui.scaled(desk(), { width: Math.max(1360, Math.ceil(660 * stageW / stageH)) });
 }
 
 // switches the signed-in user everywhere it shows
