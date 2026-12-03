@@ -296,7 +296,7 @@ export default function jsonmeTour(target) {
       .wait(300)
       .note('#me-headline', { place: 'bottom', body: 'One sentence about what you do, shown large.', ms: 2200 })
       .unnote()
-      .note('#me-fact-1', { place: 'top', body: 'Four facts, with numbers.' }))
+      .note('#me-fact-1', { place: 'bottom', body: 'Four facts, with numbers.' }))
     .slide({
       name: 'Proof', color: '#14593a', focus: ['#me-eng', '#me-ai'],
       title: 'Proof over keywords',
