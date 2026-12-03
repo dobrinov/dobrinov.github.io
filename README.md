@@ -11,7 +11,7 @@ Each tool's landing page lives here, at `/tools/<tool>/` (`public/tools/<tool>/`
 
 The tools' apps and downloads stay in their own repositories (`/shape/app/`, `/schema/app/`, GitHub releases, …).
 
-Migrated: Roadmap, Wireframe, Tweak, Schema, Investor, Shape and Circle. Landing's own tour is at `/tools/landing/` too (a copy of `index.html` and `site/` from the landing repository, importing `../_landing/`). {me} is the exception: it keeps its own page at /jsonme/.
+Migrated: Roadmap, Wireframe, Tweak, Schema, Investor, Shape and Circle, plus Landing's own tour at `/tools/landing/`: this is its only home, the landing repository holds just the library. {me} is the exception: it keeps its own page at /jsonme/.
 
 Check the site locally without publishing:
 
