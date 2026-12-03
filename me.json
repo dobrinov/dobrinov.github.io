@@ -557,14 +557,14 @@
       "plausible": "https://stats.aparatnata.com/js/pa-DpF21XOvOBN0nOOPPnjUD.js",
       "tools": [
         "Wireframe",
+        "Landing",
         "{me}",
         "Roadmap",
         "Tweak",
         "Schema",
         "Investor",
         "Shape",
-        "Circle",
-        "Landing"
+        "Circle"
       ]
     }
   },
