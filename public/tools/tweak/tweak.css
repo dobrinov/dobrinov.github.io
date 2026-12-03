@@ -148,7 +148,6 @@
 .tw-page > .tw-toolbar, .tw-page > .tw-toast, .tw-page > .tw-shotbar { z-index: 7; }
 
 /* the tour's spotlight ring would box the page's own parts; Tweak's outline marks the picked element instead */
-.lt-spot .tw-page .lt-lit { box-shadow: none; }
 /* on someone else's site, only that site's pin shows */
 .tw-page.is-away .tw-pin:not(#tw-pin-ship) { display: none; }
 /* the page is letterboxed to keep it whole: the bands take the colour of the site on screen */

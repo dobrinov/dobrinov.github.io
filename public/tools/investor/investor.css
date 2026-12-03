@@ -198,8 +198,7 @@
 .iv-app > .iv-open { z-index: 8; }
 .iv-app > .iv-assist { z-index: 6; }
 .iv-main .iv-menu { z-index: 5; }
-.lt-spot .iv-card.lt-lit, .lt-spot .iv-assist.lt-lit, .lt-spot .iv-open-box.lt-lit { box-shadow: 0 0 0 2px var(--ink); border-radius: 12px; }
-.lt-spot .iv-assist.lt-lit { border-radius: 0; position: absolute; }
+.lt-spot .iv-assist.lt-lit { position: absolute; }
 
 /* the kit lays a window out as a column; this app has its sidebar beside the page */
 .lt-root .lk-window.iv-app { flex-direction: row; }

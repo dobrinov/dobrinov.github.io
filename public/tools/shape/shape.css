@@ -232,8 +232,6 @@
 .sh-app .sh-canvas > .sh-panel, .sh-app .sh-canvas > .sh-rethink { z-index: 6; }
 .sh-app .sh-canvas > .sh-persp, .sh-app .sh-canvas > .sh-text { z-index: 5; }
 .sh-app > .sh-menu { z-index: 7; }
-.lt-spot .sh-app .sh-block.lt-lit { box-shadow: 0 0 0 2px var(--lt-text); border-radius: 14px; }
-.lt-spot .sh-app .sh-bare.lt-lit { box-shadow: none; }
 
 /* the install commands on the last slide carry long URLs */
 .lt-end-step-body { overflow-wrap: anywhere; }

@@ -161,8 +161,7 @@
 /* overlays stay above everything, even while the tour lights them up */
 .cc-window > .cc-spot { z-index: 6; }
 .cc-window > .cc-term, .cc-window > .cc-toast-rec { z-index: 6; position: absolute; }
-.lt-spot .cc-window .lt-lit { box-shadow: 0 0 0 2px var(--lt-text); }
-.lt-spot .cc-window > .cc-term.lt-lit { box-shadow: 0 0 0 2px var(--lt-text), 0 24px 60px rgba(0, 0, 0, .35); }
+.lt-spot .cc-window > .cc-term.lt-lit { box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 
 /* a point in the striped frame, under the page, for the note about it */
 .cc-stripe-anchor { position: absolute; right: -6px; top: 18px; width: 4px; height: 10px; }
