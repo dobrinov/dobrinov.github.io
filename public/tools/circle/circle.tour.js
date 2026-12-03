@@ -142,14 +142,14 @@ const spotlight = () => h('div', { class: 'cc-spot', id: 'cc-spot', hidden: true
       result(I(ICON.globe), 'checkout', 'Search the web', { id: 'cc-res-web' }))));
 
 // Agent: Claude Code in a terminal, talking to Circle's MCP server
-const terminal = () => h('div', { class: 'cc-term', id: 'cc-term', hidden: true },
-  h('div', { class: 'cc-term-bar' }, h('span', { class: 'cc-lights' }, h('i'), h('i'), h('i')), h('span', null, 'claude — ~/acme')),
-  h('div', { class: 'cc-term-body' },
-    h('div', { class: 'cc-term-you' }, '> Open the orders page, add a test order and tell me if the total is right'),
-    h('div', { id: 'cc-term-1', hidden: true }, h('b', null, '● circle'), ' open_tab localhost:5173/orders'),
-    h('div', { id: 'cc-term-2', hidden: true }, h('b', null, '● circle'), ' click "+ New order"'),
-    h('div', { id: 'cc-term-3', hidden: true }, h('b', null, '● circle'), ' read_page'),
-    h('div', { id: 'cc-term-4', class: 'cc-term-ans', hidden: true }, 'The new order shows €84.00, which matches the cart. ✓')));
+const call = (k, text) => ui.termLine([h('b', null, 'circle'), ' ' + text], { mark: '●', id: 'cc-term-' + k, hidden: true, class: 'cc-term-call' });
+const terminal = () => ui.terminal({ title: 'Claude Code · ~/acme', id: 'cc-term', class: 'cc-term', hidden: true }, [
+  ui.termInput('Open the orders page, add a test order and tell me if the total is right', { prompt: '›' }),
+  call(1, 'open_tab localhost:5173/orders'),
+  call(2, 'click "+ New order"'),
+  call(3, 'read_page'),
+  ui.termLine('The new order shows €84.00, which matches the cart.', { mark: '✓', tone: 'ok', id: 'cc-term-4', hidden: true }),
+]);
 
 // ——— The window ———
 

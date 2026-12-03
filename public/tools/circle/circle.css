@@ -151,13 +151,10 @@
 .cc-res-meta { font-size: 12px; color: var(--cc-text-2); }
 
 /* Claude Code in a terminal */
-.cc-term { position: absolute; right: 28px; bottom: 28px; z-index: 4; width: 500px; border-radius: 12px; overflow: hidden; background: #16161a; color: #e4e4e7; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); font: 13px/1.6 var(--lt-mono); animation: lt-rise .3s ease both; }
-.cc-term-bar { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 12px; background: #232329; color: #a1a1aa; font-size: 12px; }
-.cc-term-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
-.cc-term-body > div { animation: lt-rise .25s ease both; }
-.cc-term-you { color: #fafafa; }
-.cc-term-body b { color: #a78bfa; font-weight: 500; }
-.cc-term-ans { color: #86efac; }
+.cc-term.lk-terminal { inset: auto; right: 28px; bottom: 64px; z-index: 4; width: 520px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: lt-rise .3s ease both; }
+.cc-term .lk-terminal-body { padding: 14px 18px 16px; font-size: 13px; }
+.cc-term .lk-term-input { margin-bottom: 6px; }
+.cc-term-call .lk-term-mark, .cc-term-call b { color: #a78bfa; font-weight: 500; }
 
 .cc-toast-rec { position: absolute; left: 270px; bottom: 24px; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--cc-panel); color: var(--cc-text); box-shadow: var(--cc-shadow); animation: lt-rise .3s ease both; }
 
