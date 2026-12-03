@@ -332,7 +332,7 @@ export default function schemaTour(target) {
       body: 'schema turns a structure.sql or schema.rb into an interactive ER diagram, and shows every migration as a visual diff straight from git. Focus on the tables that matter, hide the noise, share it anywhere.',
       secondary: 'Install',
     },
-    end: {
+    install: {
       name: 'Install', eyebrow: 'Get schema',
       title: 'One command, and your schema is a picture.',
       body: 'Install it with Homebrew on macOS or Linux, grab a binary for Windows, or try it in your browser first. Nothing is uploaded: the files never leave your machine.',
@@ -341,17 +341,21 @@ export default function schemaTour(target) {
         { label: 'Open the playground', href: SITE + 'app/', icon: 'spark' },
         { label: 'Binaries', note: 'macOS · Linux · Windows', href: REPO + '/releases/latest', icon: 'download' },
       ],
-      facts: [
-        { value: 'Postgres, MySQL, SQLite', label: 'pg_dump, mysqldump and SQLite schemas, and Rails schema.rb.' },
-        { value: 'Rust → WebAssembly', label: 'One engine for the CLI, the browser viewer and the embed.' },
-        { value: 'MIT', label: 'Open source. Runs locally; nothing is uploaded.' },
-      ],
       steps: [
         { title: 'Install', body: BREW + '. Later, schema update. Or put a release binary on your PATH.' },
         { title: 'Run it in your app', body: 'schema in a repository with a structure.sql or schema.rb. Your browser opens on the diagram.' },
         { title: 'Teach your agent', body: 'schema skills install adds /schema-view, /schema-diff, /schema-inspect, /schema-embed and /schema-design for Claude Code.' },
       ],
       footnote: 'Everything git-related needs git on your PATH.',
+    },
+    end: {
+      name: 'At a glance',
+      title: 'Your schema, as a picture.',
+      facts: [
+        { value: 'Postgres, MySQL, SQLite', label: 'pg_dump, mysqldump and SQLite schemas, and Rails schema.rb.' },
+        { value: 'Rust → WebAssembly', label: 'One engine for the CLI, the browser viewer and the embed.' },
+        { value: 'MIT', label: 'Open source. Runs locally; nothing is uploaded.' },
+      ],
       links: [
         { label: 'Examples', href: SITE + 'examples/' },
         { label: 'Changelog', href: REPO + '/blob/main/CHANGELOG.md' },

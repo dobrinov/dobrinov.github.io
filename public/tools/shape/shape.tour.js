@@ -346,8 +346,8 @@ export default function shapeTour(target) {
       title: 'From a messy idea to a plan everyone gets.',
       body: 'Shape is one board for the whole project. Throw in what you know and the AI you already pay for sorts it into mindmaps, plans, timelines, screens and decisions. Then show it to every audience, present it as slides, or copy it as a prompt and let an LLM build it.',
     },
-    end: {
-      name: 'Get Shape', eyebrow: 'Free and open source',
+    install: {
+      name: 'Install', eyebrow: 'Free and open source', aliases: ['get-shape'],
       title: 'Your next kick-off, on one board.',
       body: 'Try it in your browser with nothing to install, or get the app. No account, no server: your board is a text file in your repo.',
       actions: [
@@ -355,17 +355,21 @@ export default function shapeTour(target) {
         { label: 'Download for Mac', note: '.dmg', href: REPO + '/releases/latest/download/Shape.dmg', icon: 'download' },
         { label: 'Explore a finished board', href: SITE + 'examples/' },
       ],
-      facts: [
-        { value: 'MIT', label: 'Free and open source, with no paid tier.' },
-        { value: 'No API key', label: 'Runs on your Claude Code, Codex or Gemini CLI.' },
-        { value: '.shape', label: 'A plain-text file that diffs and merges in git.' },
-      ],
       steps: [
         { title: 'macOS', body: 'brew install dobrinov/tap/shape, or download Shape.dmg and drag it to Applications.' },
         { title: 'Windows', body: 'In PowerShell: irm ' + SITE + 'install.ps1 | iex. It adds Shape to the Start menu.' },
         { title: 'Linux', body: 'curl -fsSL ' + SITE + 'install.sh | sh. Run it again to upgrade.' },
       ],
       footnote: 'Then open Shape: it starts a new board in its own window.',
+    },
+    end: {
+      name: 'At a glance',
+      title: 'Think it, plan it, present it, prompt it.',
+      facts: [
+        { value: 'MIT', label: 'Free and open source, with no paid tier.' },
+        { value: 'No API key', label: 'Runs on your Claude Code, Codex or Gemini CLI.' },
+        { value: '.shape', label: 'A plain-text file that diffs and merges in git.' },
+      ],
       links: [{ label: 'GitHub', href: REPO }, { label: 'Changelog', href: REPO + '/blob/main/CHANGELOG.md' }, { label: 'More tools', href: '../' }],
     },
   })

@@ -249,7 +249,7 @@ export default function wireframeTour(target) {
       title: 'Don’t write the spec. Wireframe it.',
       body: 'A clickable wireframe explains an idea better than pages of requirements, and changing it is cheap. Type /sketch and a brief: Claude builds a working LoFi prototype with test users you can sign in as. Iterate with comments until everyone agrees, then spec it your way.',
     },
-    end: {
+    install: {
       name: 'Install', eyebrow: 'Install',
       title: 'Three lines in Claude Code.',
       body: 'No npm installs, build tools or databases. Prototypes are plain HTML files in a folder. If your computer is missing anything, Claude explains it in one sentence and sets it up after you say yes.',
@@ -262,6 +262,10 @@ export default function wireframeTour(target) {
         { title: 'Install it', body: '/plugin install wireframe@dobrinov' },
         { title: 'Let Claude set up the rest', body: '/sketch setup' },
       ],
+    },
+    end: {
+      name: 'At a glance',
+      title: 'Prototypes as plain HTML files.',
       facts: [
         { value: '/sketch <brief>', label: 'Start a new prototype in ~/Wireframes.' },
         { value: '/sketch spec', label: 'Hand it over: wf export, then the spec in your format.' },

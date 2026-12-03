@@ -277,8 +277,8 @@ export default function investorTour(target) {
       body: 'Your portfolio, goals and taxes in one encrypted file on your computer. No account, no server, no tracking.',
       secondary: 'Get Investor',
     },
-    end: {
-      name: 'Get Investor', eyebrow: 'Get Investor',
+    install: {
+      name: 'Install', eyebrow: 'Get Investor', aliases: ['get-investor'],
       title: 'On your computer, or in the browser.',
       body: 'Open it in the browser with nothing to install, or download the desktop app. It updates itself when a new version is out.',
       actions: [
@@ -286,16 +286,20 @@ export default function investorTour(target) {
         { label: 'Try the example', note: 'made-up portfolio', href: APP + '#example', icon: 'spark' },
         { label: 'Download', note: 'macOS · Windows · Linux', href: REPO + '/releases/latest', icon: 'download' },
       ],
+      steps: [
+        { title: 'Open the app or install it', body: 'In the browser there is nothing to install. On Windows, the first start asks: choose More info, then Run anyway.' },
+        { title: 'Create your file', body: 'Pick a password. It never leaves your computer, and nobody can reset it for you.' },
+        { title: 'Import a statement', body: 'From IBKR or Revolut. Or try the example portfolio first.' },
+      ],
+    },
+    end: {
+      name: 'At a glance',
+      title: 'Your portfolio, in one file only you can open.',
       facts: [
         { value: 'One .invest file', label: 'Encrypted with AES-256-GCM. You keep it; no server ever sees it.' },
         { value: '4 platforms', label: 'macOS (signed by Apple), Windows, Linux, and the browser, offline too.' },
         { value: '13 countries', label: 'Draft tax rules, sale by sale. Not tax advice.' },
         { value: '12 languages', label: 'Free and open source under the Apache 2.0 licence.' },
-      ],
-      steps: [
-        { title: 'Open the app or install it', body: 'In the browser there is nothing to install. On Windows, the first start asks: choose More info, then Run anyway.' },
-        { title: 'Create your file', body: 'Pick a password. It never leaves your computer, and nobody can reset it for you.' },
-        { title: 'Import a statement', body: 'From IBKR or Revolut. Or try the example portfolio first.' },
       ],
       footnote: 'Not financial or tax advice.',
       links: [{ label: 'GitHub', href: REPO }, { label: 'Changelog', href: REPO + '/releases' }, { label: 'More tools', href: '../' }],

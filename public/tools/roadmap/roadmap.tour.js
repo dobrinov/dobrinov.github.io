@@ -244,7 +244,7 @@ export default function roadmapTour(target) {
       title: 'Plan your team’s work on one Gantt chart.',
       body: 'Lay out goals, projects and their phases on a timeline. Link what depends on what, and move dates by dragging a bar or telling Claude what changed. Then present it to stakeholders or export it in one click.',
     },
-    end: {
+    install: {
       name: 'Install', eyebrow: 'Get Roadmap',
       title: 'Your next plan is two clicks away.',
       body: 'A normal installer for Mac and Windows. No terminal, no setup.',
@@ -252,15 +252,19 @@ export default function roadmapTour(target) {
         { label: 'Download for Mac', note: '.dmg', href: REPO + '/releases/latest', icon: 'download', primary: true },
         { label: 'Download for Windows', note: '.exe', href: REPO + '/releases/latest', icon: 'download' },
       ],
-      facts: [
-        { value: 'Mac and Windows', label: 'A desktop app with a normal installer.' },
-        { value: '.roadmap', label: 'Plans are plain-text files you can keep in git.' },
-        { value: 'Claude Code', label: 'Drafts and updates plans with your own Claude account.' },
-      ],
       steps: [
         { title: 'Open the installer', body: 'Drag Roadmap to Applications on a Mac, or run the .exe on Windows. It isn’t signed yet: on a Mac, open it once, then choose Open Anyway in System Settings › Privacy & Security. On Windows, choose More info › Run anyway.' },
         { title: 'Start a plan', body: 'Choose New plan and describe it in a sentence, or double-click any .roadmap file.' },
         { title: 'Turn on Claude', body: 'Install Claude Code and sign in with your Claude account. Roadmap uses it to draft and update your plans.' },
+      ],
+    },
+    end: {
+      name: 'At a glance',
+      title: 'One chart, in a file you own.',
+      facts: [
+        { value: 'Mac and Windows', label: 'A desktop app with a normal installer.' },
+        { value: '.roadmap', label: 'Plans are plain-text files you can keep in git.' },
+        { value: 'Claude Code', label: 'Drafts and updates plans with your own Claude account.' },
       ],
       footnote: 'Plans are ordinary files. Keep them in a shared drive or a git repository and everyone sees the same thing.',
       links: [{ label: 'GitHub', href: REPO }, { label: 'More tools', href: '../' }],

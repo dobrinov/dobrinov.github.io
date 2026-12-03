@@ -165,23 +165,27 @@ export default function tweakTour(target) {
       title: 'Your coding agent, directly in the browser.',
       body: 'Point at any part of your running app. Ask which component renders it and how it works, or hand Claude Code a task. It finds the code, makes the change, and your page reloads.',
     },
-    end: {
+    install: {
       name: 'Install', eyebrow: 'Get Tweak',
       title: 'Set up in a few minutes.',
       body: 'You need Chrome, Node 20+ and Claude Code, signed in. Tweak isn’t in the Chrome Web Store yet, so it installs from GitHub.',
       actions: [{ label: 'View on GitHub', href: REPO, icon: 'code', primary: true }],
       live: { label: 'Try the demo', href: DEMO },
-      facts: [
-        { value: '127.0.0.1', label: 'A small bridge on your computer. No cloud in the middle.' },
-        { value: 'Claude Code', label: 'Drives the claude you already use, in your repo and branch.' },
-        { value: 'Any site', label: 'Ask works anywhere. Edit needs an app served from your machine.' },
-      ],
       steps: [
         { title: 'Get the code', body: '$ git clone https://github.com/dobrinov/tweak' },
         { title: 'Start the bridge', body: '$ cd tweak && npm install && npm run bridge' },
         { title: 'Load the extension', body: 'In chrome://extensions turn on Developer mode, click Load unpacked and pick the extension folder. The welcome page takes it from there.' },
       ],
       footnote: 'Works with Claude Code.',
+    },
+    end: {
+      name: 'At a glance',
+      title: 'Comments on the page, changes in your code.',
+      facts: [
+        { value: '127.0.0.1', label: 'A small bridge on your computer. No cloud in the middle.' },
+        { value: 'Claude Code', label: 'Drives the claude you already use, in your repo and branch.' },
+        { value: 'Any site', label: 'Ask works anywhere. Edit needs an app served from your machine.' },
+      ],
       links: [{ label: 'GitHub', href: REPO }, { label: 'Docs', href: REPO + '#readme' }, { label: 'More tools', href: '../' }],
     },
   })

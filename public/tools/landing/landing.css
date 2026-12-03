@@ -179,3 +179,19 @@
   .ldb-band { margin: 0 32px 40px; padding: 32px; }
   .ldb-foot { padding: 24px 32px 40px; }
 }
+
+/* One page too: the page version beside the tour */
+.ldp { min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 0 40px; background: var(--lt-ground); color: var(--lt-text); font-family: var(--lt-font); font-size: 14px; }
+.ldp-nav { align-self: stretch; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 22px; border-bottom: 1px solid var(--lt-line); }
+.ldp-actions { display: flex; gap: 8px; }
+.ldp-btn { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px; border: 1px solid var(--lt-line); border-radius: 8px; background: var(--lt-surface); font-size: 13px; font-weight: 600; }
+.ldp-btn svg { width: 14px; height: 14px; }
+.ldp-dark { border-color: transparent; background: var(--lt-ink); color: var(--lt-on-ink); }
+.ldp-hero { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 34px; text-align: center; }
+.ldp-title { max-width: 560px; font-family: var(--lt-display); font-size: 40px; font-weight: 700; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+.ldp-body { max-width: 520px; font-size: 14px; line-height: 1.55; color: var(--lt-text-2); }
+.ldp-shot { position: relative; width: calc(100% - 120px); height: 330px; flex: none; overflow: hidden; border: 1px solid var(--lt-line); border-radius: 12px; background: var(--lt-surface); box-shadow: var(--lt-shadow); }
+.ldp-sec { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding: 26px 60px 0; }
+.ldp-no { font-family: var(--lt-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--lt-text-3); }
+.ldp-h2 { font-family: var(--lt-display); font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+.lk-compare .ld-page { height: 100%; padding-top: 16px; }

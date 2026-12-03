@@ -48,7 +48,7 @@ const INTRO = {
 };
 
 // The slides of this very tour, as the phone on the Phones slide labels them.
-const MINI = ['Intro', 'Feel the difference', 'Features', 'Navigation', 'Themes', 'Phones and tablets', 'Code', 'Get Landing'];
+const MINI = ['Intro', 'Feel the difference', 'Features', 'Navigation', 'Themes', 'Phones and tablets', 'Code', 'One page too', 'Install', 'At a glance'];
 const labelFor = (k) => String(k + 1).padStart(2, '0') + ' · ' + MINI[k].toUpperCase();
 // the phone shows the tour paused on Features
 const PHONE_AT = MINI.indexOf('Features');
@@ -112,9 +112,9 @@ function before() {
 // ——— The page in the preview, at full size ———
 
 // Example Inc.'s page, made with Landing: its headline over its own product, blurred
-function hero() {
+function hero(ids = true) {
   return h('div', { class: 'ld-hero' },
-    h('div', { class: 'ld-hero-app', 'aria-hidden': 'true' }, exampleApp(true)),
+    h('div', { class: 'ld-hero-app', 'aria-hidden': 'true' }, exampleApp(ids)),
     h('span', { class: 'ld-hero-badge' }, EXAMPLE.badge),
     h('span', { class: 'ld-hero-title' }, EXAMPLE.title),
     h('span', { class: 'ld-hero-body' }, EXAMPLE.body),
@@ -146,6 +146,28 @@ function phonePage() {
       h('div', { class: 'ld-phone-app' }, exampleApp(false, 76))));
 }
 
+// ——— The page version, beside the tour, for the One page too slide ———
+
+// Example Inc.'s page as Landing writes it out for readers: a plain page that scrolls
+function plainPage() {
+  const section = (no, title, body) => h('div', { class: 'ldp-sec' },
+    h('span', { class: 'ldp-no' }, no), h('span', { class: 'ldp-h2' }, title), h('span', { class: 'ldp-body' }, body));
+  return h('div', { class: 'ldp' },
+    h('div', { class: 'ldp-nav' },
+      h('span', { class: 'ld-name' }, svg(EXAMPLE.logo), EXAMPLE.name),
+      h('span', { class: 'ldp-actions' }, h('span', { class: 'ldp-btn' }, svg(PLAY), 'Take the tour'), h('span', { class: 'ldp-btn ldp-dark' }, 'Start free'))),
+    h('div', { class: 'ldp-hero' },
+      h('span', { class: 'ld-hero-badge' }, EXAMPLE.badge),
+      h('span', { class: 'ldp-title' }, EXAMPLE.title),
+      h('span', { class: 'ldp-body' }, EXAMPLE.body)),
+    h('div', { class: 'ldp-shot' }, exampleApp()),
+    section('01 · Timeline', 'Every project, on one timeline', 'Each project gets a row and each phase a bar, so the whole quarter fits on one screen.'),
+    h('div', { class: 'ldp-shot' }, exampleApp()));
+}
+
+// the same page as a tour: its headline over its own product
+const tourPage = () => h('div', { class: 'ld-page' }, h('div', { class: 'ld-stage' }, h('div', { class: 'ld-after' }, hero(false))));
+
 // ——— The screen: the browser, and the code that comes in on the Code slide ———
 
 function screen() {
@@ -154,6 +176,10 @@ function screen() {
   const width = vw < 600 ? 640 : vw < 900 ? 900 : 1180;
   const browser = ui.browser({ url: 'example.com', id: 'pv-browser' }, [ui.scaled(page(), { width })]);
   const device = h('div', { class: 'ld-device', id: 'pv-phone', hidden: true }, ui.phone(phonePage()));
+  const twin = ui.browser({ url: 'example.com/?page', id: 'pv-twin' }, [ui.compare(
+    ui.scaled(plainPage(), { width }), ui.scaled(tourPage(), { width }),
+    { id: 'pv-cmp', labels: ['One page', 'Tour'], label: 'Slide between the page and the tour' })]);
+  twin.hidden = true;
   return ui.window({ class: 'ld-editor ld-nocode', id: 'editor' }, [
     ui.toolbar([
       ui.title('landing.tour.js', { icon: 'file' }),
@@ -163,7 +189,7 @@ function screen() {
     ], { id: 'toolbar' }),
     ui.split(
       ui.pane({ id: 'code-pane' }, [ui.code(CODE, { id: 'code' })]),
-      ui.pane({ id: 'preview', class: 'ld-preview lk-region' }, [browser, device]),
+      ui.pane({ id: 'preview', class: 'ld-preview lk-region' }, [browser, device, twin]),
       { ratio: '44%' },
     ),
   ]);
@@ -182,14 +208,23 @@ export default function landingTour(target) {
       body: INTRO.body + ' This page is a Landing tour of Landing.',
       secondary: 'Get Landing',
     },
-    end: {
-      name: 'Get Landing',
+    install: {
+      name: 'Install', eyebrow: 'Get Landing', aliases: ['get-landing'],
       title: 'Your next tour is a few slides away.',
       body: 'A few ES modules and one stylesheet. No build step, no framework, no dependencies.',
       actions: [
         { label: 'View on GitHub', href: REPO, icon: 'code', primary: true },
         { label: 'Read the guide', href: REPO + '#readme', icon: 'file' },
       ],
+      steps: [
+        { title: 'Build a fake screen', body: 'Put your product together from the kit: windows, toolbars, tables, timelines, charts, people, phones.' },
+        { title: 'Write the slides', body: 'A few steps each: move, click, type, drag, press keys. Add a note where words help.' },
+        { title: 'Point it at a page', body: 'tour(\'#app\', options).start(), or a <landing-tour> tag. That is the whole setup.' },
+      ],
+    },
+    end: {
+      name: 'At a glance',
+      title: 'A tour, from a few lines of code.',
       // measured from src/: cat src/*.js | gzip -9, and gzip -9 of the stylesheet (2026-12-02)
       facts: [
         { value: '21 KB', label: 'JavaScript, gzipped' },
@@ -198,11 +233,6 @@ export default function landingTour(target) {
         { value: 'ES modules', label: 'Plain JavaScript and CSS. No build step, no framework.' },
         { value: '<landing-tour>', label: 'A web component, or tour() from a script.' },
         { value: 'Any modern browser', label: 'Desktop and phone, light and dark.' },
-      ],
-      steps: [
-        { title: 'Build a fake screen', body: 'Put your product together from the kit: windows, toolbars, tables, timelines, charts, people, phones.' },
-        { title: 'Write the slides', body: 'A few steps each: move, click, type, drag, press keys. Add a note where words help.' },
-        { title: 'Point it at a page', body: 'tour(\'#app\', options).start(), or a <landing-tour> tag. That is the whole setup.' },
       ],
       footnote: 'Made for the tools on dobrinov.github.io/tools, and for yours.',
       links: [{ label: 'More tools', href: 'https://dobrinov.github.io/tools/' }],
@@ -328,7 +358,24 @@ export default function landingTour(target) {
       .note(line(TYPED_LINE), 'Add a line…')
       .show('#pv-launch-day')
       .wait(300)
-      .note('#pv-launch-day', { place: 'top', body: '…and the tour has a new slide' }));
+      .note('#pv-launch-day', { place: 'top', body: '…and the tour has a new slide' }))
+    .slide({
+      name: 'One page too', color: '#45c75b', focus: '#preview',
+      title: 'A plain page too, from the same code',
+      body: 'Some visitors would rather read. From the same tour, Landing writes a plain page that scrolls: the headline, each slide’s title and text over a still of its screen, then Install. The last slide links to it. Drag the handle to compare.',
+    }, (s) => s
+      .call(({ screen }) => screen.classList.add('ld-nocode'))
+      .hide('#pv-browser')
+      .show('#pv-twin')
+      .wait(500)
+      .drag('#pv-cmp .lk-compare-handle', { vars: { at: 84 } }, { on: '#pv-cmp', ms: 800 })
+      .note('#pv-cmp .lk-compare-before .lk-compare-label', { place: 'right', body: 'The page: it scrolls, and nothing moves.', ms: 1800 })
+      .unnote()
+      .drag('#pv-cmp .lk-compare-handle', { vars: { at: 16 } }, { on: '#pv-cmp', ms: 900 })
+      .note('#pv-cmp .lk-compare-after .lk-compare-label', { place: 'left', body: 'The tour: the same slides, played.', ms: 1800 })
+      .unnote()
+      .drag('#pv-cmp .lk-compare-handle', { vars: { at: 50 } }, { on: '#pv-cmp', ms: 700 })
+      .note('#pv-cmp .lk-compare-handle i', { place: 'right', title: 'Try it', body: 'Drag the handle.' }));
 }
 
 // The Themes slide switches the whole tour, not only the page in it, then puts the visitor's theme back.

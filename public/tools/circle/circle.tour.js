@@ -215,8 +215,8 @@ export default function circleTour(target) {
       body: 'Circle is a calm, sidebar-first browser built on Chromium and written in Rust. Your tabs live in a sidebar, organised into spaces, with everything else one keystroke away.',
       secondary: 'Download Circle',
     },
-    end: {
-      name: 'Download', eyebrow: 'Get Circle',
+    install: {
+      name: 'Install', eyebrow: 'Get Circle', aliases: ['download'],
       title: 'Free, open source, for every platform.',
       body: 'The latest release for macOS 12 or later, Windows 10 or later (64-bit) and Linux (x86_64 and arm64). It updates itself in the background.',
       actions: [
@@ -224,17 +224,21 @@ export default function circleTour(target) {
         { label: 'Windows', note: '.exe or .zip', href: RELEASES, icon: 'download' },
         { label: 'Linux', note: '.deb or .tar.gz', href: RELEASES, icon: 'download' },
       ],
-      facts: [
-        { value: 'Rust on Chromium', label: 'Built on the Chromium Embedded Framework, so every site works.' },
-        { value: 'MCP server', label: 'Agents like Claude Code can drive it, once you allow them.' },
-        { value: 'More inside', label: 'Folders, renamed tabs, history you control, downloads, bug reports, a private space.' },
-      ],
       steps: [
         { title: 'Install it', body: 'macOS isn’t notarized yet: if it says it “could not verify” Circle, choose Done, then System Settings → Privacy & Security → Open Anyway.' },
         { title: 'Press ⌘K', body: 'Spotlight opens any tab, site or page from your history. On Windows and Linux, use Ctrl in place of ⌘.' },
         { title: 'Let your agent in', body: 'claude mcp add circle -- /Applications/Circle.app/Contents/MacOS/circle-mcp, then “Allow Agent Control” in the command bar.' },
       ],
       footnote: 'Prefer to build it yourself? See Building in the README.',
+    },
+    end: {
+      name: 'At a glance',
+      title: 'A whole browser, and it’s yours.',
+      facts: [
+        { value: 'Rust on Chromium', label: 'Built on the Chromium Embedded Framework, so every site works.' },
+        { value: 'MCP server', label: 'Agents like Claude Code can drive it, once you allow them.' },
+        { value: 'More inside', label: 'Folders, renamed tabs, history you control, downloads, bug reports, a private space.' },
+      ],
       links: [{ label: 'GitHub', href: REPO }, { label: 'Report a bug', href: REPO + '/issues' }, { label: 'More tools', href: '../' }],
     },
   })
