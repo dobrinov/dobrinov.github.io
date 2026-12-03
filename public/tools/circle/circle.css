@@ -164,11 +164,6 @@
 .lt-spot .cc-window .lt-lit { box-shadow: 0 0 0 2px var(--lt-text); }
 .lt-spot .cc-window > .cc-term.lt-lit { box-shadow: 0 0 0 2px var(--lt-text), 0 24px 60px rgba(0, 0, 0, .35); }
 
-/* the tour's side arrows sit over the stage's edges: on wide screens the window's frame leaves room for them */
-.cc-window.has-gutters { padding-left: 56px; padding-right: 60px; }
-.cc-window.has-gutters > .cc-spot { left: 308px; right: 60px; }
-.cc-window.has-gutters > .cc-toast-rec { left: 326px; }
-.cc-window.has-gutters > .cc-term { right: 84px; }
 /* a point in the striped frame, under the page, for the note about it */
 .cc-stripe-anchor { position: absolute; right: -6px; top: 18px; width: 4px; height: 10px; }
 

@@ -153,8 +153,8 @@ const terminal = () => ui.terminal({ title: 'Claude Code · ~/acme', id: 'cc-ter
 
 // ——— The window ———
 
-function app(wide) {
-  return h('div', { class: wide ? 'cc-window has-gutters' : 'cc-window', id: 'cc-window', style: { '--hue': 262 } },
+function app() {
+  return h('div', { class: 'cc-window', id: 'cc-window', style: { '--hue': 262 } },
     sidebar(),
     h('div', { class: 'cc-main', id: 'cc-main' },
       h('div', { class: 'cc-pages', id: 'cc-pages' },
@@ -180,7 +180,7 @@ function workPage() {
 
 function screen() {
   const vw = typeof innerWidth === 'number' ? innerWidth : 1440;
-  return ui.scaled(app(vw >= 700), { width: vw < 700 ? 1000 : 1280 });
+  return ui.scaled(app(), { width: vw < 700 ? 1000 : 1280 });
 }
 
 // ——— The Themes slide switches the whole tour, then puts the visitor's theme back ———

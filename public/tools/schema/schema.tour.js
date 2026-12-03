@@ -311,7 +311,6 @@ const embed = () => h('div', { class: 'sc-embed', id: 'sc-embed', hidden: true }
 
 function screen() {
   const vw = typeof innerWidth === 'number' ? innerWidth : 1440;
-  // gutters either side of the window, where the tour's ‹ › buttons sit
   const el = ui.scaled(h('div', { class: 'sc-frame' }, app()), { width: vw < 700 ? 1180 : 1552, class: 'sc-scaled' });
   layout(el, 'browse');
   // the lines need the tables laid out and fitted, so draw them once the screen is on the page

@@ -179,8 +179,6 @@
 .sc-app > .lk-popover { z-index: 5; }
 .sc-app > .sc-term-wrap, .sc-app > .sc-claude, .sc-app > .sc-embed { z-index: 6; }
 .sc-app > .sc-claude.lt-lit { position: absolute; }
-.lt-spot .sc-table.lt-lit, .lt-spot .sc-board.lt-lit { box-shadow: none; }
+.lt-spot .sc-table.lt-lit, .lt-spot .sc-board.lt-lit, .lt-spot .sc-embed.lt-lit { box-shadow: none; }
 
-/* the window sits between two gutters, where the tour's side buttons go */
 .sc-frame { position: absolute; inset: 0; }
-.sc-frame > .sc-app { inset: 0 56px; border-left: 1px solid var(--lt-line); border-right: 1px solid var(--lt-line); }
