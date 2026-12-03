@@ -142,22 +142,10 @@
 .tw-saved code { font-size: 11px; color: #5c5f66; }
 
 /* runs on your machine */
-.tw-flow { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 0 80px; background: #fffefb; animation: lt-rise .3s ease both; }
-.tw-flow[hidden] { display: none; }
-.tw-flow-row { display: flex; align-items: center; gap: 12px; }
-.tw-flow-box { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #e2e2de; opacity: .4; transition: opacity .3s ease, box-shadow .3s ease; }
-.tw-flow-box.is-on { opacity: 1; box-shadow: inset 0 0 0 1.5px #17181a, 0 8px 20px rgba(23, 24, 26, .08); }
-.tw-flow-box b { font-size: 17px; }
-.tw-flow-box code { font-size: 12px; color: #5c5f66; }
-.tw-arrow { width: 22px; height: 2px; flex: none; background: #a9abb0; position: relative; }
-.tw-arrow::after { content: ''; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left-color: #a9abb0; border-right: 0; }
-.tw-flow-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin: 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #3f3f46; }
 
 /* overlays stay above the page while the tour lights things up */
 .tw-page > .tw-pop { z-index: 8; }
 .tw-page > .tw-toolbar, .tw-page > .tw-toast, .tw-page > .tw-shotbar { z-index: 7; }
-.tw-page > .tw-flow { z-index: 9; }
-.lt-spot .tw-page .tw-flow.lt-lit, .lt-spot .tw-page .tw-flow { box-shadow: none; border-radius: 0; }
 
 /* the tour's spotlight ring would box the page's own parts; Tweak's outline marks the picked element instead */
 .lt-spot .tw-page .lt-lit { box-shadow: none; }
@@ -165,3 +153,10 @@
 .tw-page.is-away .tw-pin:not(#tw-pin-ship) { display: none; }
 /* the page is letterboxed to keep it whole: the bands take the colour of the site on screen */
 .tw-browser .lk-browser-page:has(.tw-page.is-away) { background: #f8f6f1; }
+
+/* the bridge: its own terminal window, over the whole screen, browser bar included */
+.tw-desk { position: absolute; inset: 0; }
+.tw-term-wrap { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: var(--lt-ground); }
+.tw-term-wrap[hidden] { display: none; }
+.tw-term.lk-terminal { position: relative; inset: auto; width: min(900px, 90%); height: 420px; }
+.tw-term .lk-terminal-body { padding: 22px 26px; font-size: 14.5px; }

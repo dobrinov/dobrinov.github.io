@@ -102,19 +102,20 @@ const saved = () => h('div', { class: 'tw-pop tw-saved', id: 'tw-saved', hidden:
   h('span', null, h('b', null, 'Saved to Desktop'), h('code', null, 'fieldnotes – product grid.png')),
   h('span', { class: 'tw-c-foot' }, h('span', { class: 'tw-k-reply' }, 'Copy'), h('span', { class: 'tw-k-reply' }, 'Show in Finder')));
 
-// Runs on your machine: the path a comment takes
-const step = (title, sub, id) => h('div', { class: 'tw-flow-box', id }, h('b', null, title), h('code', null, sub));
-const flow = () => h('div', { class: 'tw-flow', id: 'tw-flow', hidden: true },
-  h('div', { class: 'tw-flow-row' },
-    step('Tweak in Chrome', 'your comments + the element', 'tw-flow-ext'), h('i', { class: 'tw-arrow' }),
-    step('Bridge', '127.0.0.1:47321', 'tw-flow-bridge'), h('i', { class: 'tw-arrow' }),
-    step('Claude Code', 'claude -p, in your worktree', 'tw-flow-claude'), h('i', { class: 'tw-arrow' }),
-    step('Your repo', 'the branch your app runs from', 'tw-flow-repo')),
-  h('ul', { class: 'tw-flow-list' },
-    h('li', null, 'The bridge listens on 127.0.0.1 and only accepts Chrome extensions.'),
-    h('li', null, 'It finds the repo and branch from the port your app is served on.'),
-    h('li', null, 'Each run gets only the tools its mode needs. Ask and Retouch never write code.'),
-    h('li', null, 'Questions about other sites run in an empty scratch folder.')));
+// Runs on your machine: the bridge, in its own terminal window over the whole screen
+const LOG = [
+  ['✓', 'Listening on 127.0.0.1:47321 · accepts Chrome extensions only', 'ok'],
+  ['◇', 'Comment from Tweak · localhost:5173 · <a.button>'],
+  ['◇', 'Port 5173 → ~/code/fieldnotes-web, branch feature/cart'],
+  ['◇', 'claude -p · Task mode: read and edit code'],
+  ['✓', 'Done · edited CartContext.js, Nav.js, ProductCard.js', 'ok'],
+  ['◇', 'Ask and Retouch never write code. Other sites run in an empty scratch folder.'],
+];
+const bridge = () => h('div', { class: 'tw-term-wrap', id: 'tw-term-wrap', hidden: true },
+  ui.terminal({ title: 'zsh · ~/tweak', id: 'tw-term', class: 'tw-term' }, [
+    ui.termInput('', { id: 'tw-term-cmd' }),
+    LOG.map(([mark, text, tone], k) => ui.termLine(text, { mark, tone: tone || 'muted', id: 'tw-log-' + k, hidden: true })),
+  ]));
 
 function page() {
   return h('div', { class: 'tw-page', id: 'tw-page' },
@@ -131,11 +132,13 @@ function page() {
     answer('tw-ans-ship', 'How does this progress bar work?',
       'A <div> whose inner bar’s width is the bag total over £50, set inline when the bag changes. The message is the same number, counted down.',
       ['inkwell.example/cart', 'bag.js (served)'], { x: 560, y: 128, build: true }),
-    buildIt(), saved(), toolbar(), shotBar(), toast(), flow());
+    buildIt(), saved(), toolbar(), shotBar(), toast());
 }
 
 function screen() {
-  return ui.browser({ url: 'localhost:5173', id: 'tw-browser', class: 'tw-browser' }, [ui.scaled(page(), { width: 1040, height: 640 })]);
+  return h('div', { class: 'tw-desk' },
+    ui.browser({ url: 'localhost:5173', id: 'tw-browser', class: 'tw-browser' }, [ui.scaled(page(), { width: 1040, height: 640 })]),
+    bridge());
 }
 
 // Tweak's toast: which line it shows, and what kind (work, ask, done)
@@ -347,15 +350,17 @@ export default function tweakTour(target) {
         .note('#tw-saved', { place: 'left', body: 'In a browser frame, on your Desktop.' });
     })
     .slide({
-      name: 'Runs locally', color: '#18181b', focus: ['#tw-flow'],
+      name: 'Runs locally', color: '#18181b', focus: ['#tw-term'],
       title: 'Runs on your machine. No cloud in the middle.',
       body: 'Tweak talks to a small bridge on your computer, and the bridge drives the Claude Code you already use, in the repo and branch your app runs from.',
     }, (s) => s
       .hide('#tw-saved')
-      .show('#tw-flow').wait(600)
-      .set('#tw-flow-ext', { add: 'is-on' }).wait(500)
-      .set('#tw-flow-bridge', { add: 'is-on' }).wait(500)
-      .set('#tw-flow-claude', { add: 'is-on' }).wait(500)
-      .set('#tw-flow-repo', { add: 'is-on' }).wait(400)
-      .note('#tw-flow-bridge', { place: 'top', body: 'Only Chrome extensions can connect.' }));
+      .show('#tw-term-wrap').wait(300)
+      .type('#tw-term-cmd', 'npm run bridge', { speed: 60 })
+      .wait(300)
+      .show('#tw-log-0').wait(700)
+      .note('#tw-log-0', { place: 'bottom', body: 'Only Chrome extensions can connect.', ms: 1800 })
+      .unnote()
+      .show('#tw-log-1').wait(600).show('#tw-log-2').wait(600).show('#tw-log-3').wait(900).show('#tw-log-4').wait(500).show('#tw-log-5')
+      .note('#tw-log-2', { place: 'right', body: 'It finds the repo and branch from the port your app runs on.' }));
 }
