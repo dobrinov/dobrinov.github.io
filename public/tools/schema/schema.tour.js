@@ -240,15 +240,14 @@ function app() {
 
 // One command: the terminal the tour starts in
 const terminal = () => h('div', { class: 'sc-term-wrap', id: 'sc-term-wrap', hidden: true },
-  h('div', { class: 'sc-term', id: 'sc-term' },
-    h('div', { class: 'sc-term-bar' }, h('i'), h('i'), h('i'), h('span', null, '~/code/tasks')),
-    h('div', { class: 'sc-term-body' },
-      h('div', null, h('span', { class: 'sc-prompt' }, '$ '), h('span', { id: 'sc-term-cmd' }, '')),
-      h('div', { class: 'sc-term-out', id: 'sc-term-out', hidden: true },
-        h('div', null, 'schema 0.7.1 → ', h('u', null, 'http://127.0.0.1:5491/')),
-        h('div', null, '  file     db/structure.sql'),
-        h('div', null, '  compare  working tree → HEAD'),
-        h('div', null, '  tables   142 (6 views, 11 enums)')))));
+  ui.terminal({ title: 'zsh · ~/code/tasks', id: 'sc-term', class: 'sc-term' }, [
+    ui.termInput('', { id: 'sc-term-cmd' }),
+    h('div', { class: 'sc-term-out', id: 'sc-term-out', hidden: true },
+      ui.termLine(['schema 0.7.1 → ', h('u', null, 'http://127.0.0.1:5491/')]),
+      ui.termLine('  file     db/structure.sql', { tone: 'muted' }),
+      ui.termLine('  compare  working tree → HEAD', { tone: 'muted' }),
+      ui.termLine('  tables   142 (6 views, 11 enums)', { tone: 'muted' })),
+  ]));
 
 // Design: the spec an agent gets
 const SPEC = `# Design: task-labels
@@ -269,21 +268,19 @@ const spec = () => ui.popover([
 ], { id: 'sc-spec', hidden: true, bottom: 70, left: 290, width: 470 });
 
 // AI agents: Claude Code with the bundled skill
-const claude = () => h('div', { class: 'sc-claude', id: 'sc-claude', hidden: true },
-  h('div', { class: 'sc-term-bar' }, h('i'), h('i'), h('i'), h('span', null, 'claude · ~/code/tasks')),
-  h('div', { class: 'sc-claude-body' },
-    h('div', { class: 'sc-you' }, h('span', null, 'you ›'), h('span', { id: 'sc-claude-cmd' }, '')),
-    h('div', { class: 'sc-claude-out', id: 'sc-claude-out', hidden: true },
-      h('b', null, 'Schema changes (merge-base → working tree)'),
-      h('div', { class: 'is-add' }, '+ task_watchers        new join table, 2 FKs'),
-      h('div', { class: 'is-chg' }, '~ tasks.priority       integer → smallint'),
-      h('div', { class: 'is-del' }, '− comments.edited_at   column dropped'),
-      h('div', { class: 'is-del' }, '− index_comments_on_parent_id'),
-      h('b', { id: 'sc-risks' }, 'Risks'),
-      h('div', null, '• comments.parent_id FK no longer has an index'),
-      h('div', null, '• dropping edited_at loses data – backfill first?'),
-      h('div', { class: 'sc-link' }, 'Visual diff → ', h('u', null, 'http://127.0.0.1:5491/')))));
-
+const claude = () => ui.terminal({ title: 'Claude Code · ~/code/tasks', id: 'sc-claude', class: 'sc-claude', hidden: true }, [
+  ui.termInput('', { prompt: '›', id: 'sc-claude-cmd' }),
+  h('div', { class: 'sc-claude-out', id: 'sc-claude-out', hidden: true },
+    h('b', null, 'Schema changes (merge-base → working tree)'),
+    ui.termLine('task_watchers        new join table, 2 FKs', { mark: '+', tone: 'ok' }),
+    ui.termLine('tasks.priority       integer → smallint', { mark: '~', tone: 'warn' }),
+    ui.termLine('comments.edited_at   column dropped', { mark: '−', tone: 'err' }),
+    ui.termLine('index_comments_on_parent_id', { mark: '−', tone: 'err' }),
+    h('b', { id: 'sc-risks' }, 'Risks'),
+    ui.termLine('comments.parent_id FK no longer has an index', { mark: '•' }),
+    ui.termLine('dropping edited_at loses data – backfill first?', { mark: '•' }),
+    ui.termLine(['Visual diff → ', h('u', null, 'http://127.0.0.1:5491/')], { tone: 'muted' })),
+]);
 // Embed: a docs page with a diagram in it
 const EMBED = `<script src="schema.embed.js"></script>
 <div data-schema style="height:300px"
