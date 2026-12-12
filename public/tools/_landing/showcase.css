@@ -114,6 +114,14 @@ html:has(.sc-page) { scroll-behavior: smooth; scroll-padding-top: 76px; scrollba
 .sc-top.is-site .sc-theme button { width: auto; height: 32px; padding: 0 9px; border-radius: 6px; }
 @media (max-width: 760px) { .sc-top.is-site .sc-seg { order: 3; } .sc-top.is-site .sc-top-in { flex-wrap: wrap; row-gap: 10px; padding-block: 14px; } .sc-brand span.sc-hide-sm { display: none; } }
 
+/* The site's bar: its photo and name glide into the CV page's own when a visitor goes there (and back); tabs and theme switch stay put.
+   Same-origin page loads only; without cross-document view transitions the page just loads. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.sc-top.is-site .sc-brand img.is-avatar { view-transition-name: me-photo; }
+.sc-top.is-site .sc-brand span { view-transition-name: me-name; }
+.sc-top.is-site .sc-seg { view-transition-name: site-tabs; }
+.sc-top.is-site .sc-theme { view-transition-name: site-theme; }
+
 /* the tool, named above the headline */
 .sc-back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 32px; margin: -8px 0 -4px; font-size: 14px; font-weight: 500; color: var(--sc-text-3); text-decoration: none; }
 .sc-back:hover { color: var(--sc-text); }
