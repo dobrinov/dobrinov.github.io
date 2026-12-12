@@ -1,4 +1,4 @@
-import { moreTools, SITE, PROBLEMS } from '../_site/tools.js';
+import { moreTools, SITE, PROBLEMS } from '../_tools/tools.js';
 
 const REPO = 'https://github.com/dobrinov/wireframe';
 const seats = (picked = [0, 1], taken = [4, 9, 15, 20, 26], blocked = [30, 31, 32, 33, 34, 35], extra = {}) =>

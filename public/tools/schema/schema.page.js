@@ -1,4 +1,4 @@
-import { moreTools, SITE, PROBLEMS } from '../_site/tools.js';
+import { moreTools, SITE, PROBLEMS } from '../_tools/tools.js';
 
 const REPO = 'https://github.com/dobrinov/schema';
 const HOME = 'https://dobrinov.github.io/schema/';
