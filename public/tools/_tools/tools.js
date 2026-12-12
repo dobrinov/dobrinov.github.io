@@ -27,7 +27,7 @@ export const moreTools = (id) => ({
 export const SITE = {
   name: 'Deyan Dobrinov',
   href: 'https://dobrinov.github.io/',
-  avatar: '../jsonme/avatar.jpg',
+  avatar: 'https://avatars.githubusercontent.com/u/996877?v=4',
   themeKey: 'me-theme',
   links: [
     { label: 'Me', href: 'https://dobrinov.github.io/' },
