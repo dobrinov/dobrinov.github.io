@@ -19,9 +19,8 @@
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./icon.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./circle.css">
-<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -30,11 +29,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>Circle is a calm, sidebar-first browser for macOS, Windows and Linux. <a href="https://github.com/dobrinov/circle/releases/latest">Download the latest release</a>.</noscript>
 <script type="module">
-  import circleTour from './circle.tour.js';
-  circleTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './circle.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>

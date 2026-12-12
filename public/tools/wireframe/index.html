@@ -22,9 +22,8 @@
 <meta name="theme-color" content="#1C1C1A">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./wireframe.css">
-<style>html, body { margin: 0; background: #f7f7f5; }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -33,11 +32,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>Wireframe: LoFi prototypes instead of specs, for Claude Code. Install it in Claude Code with <code>/plugin marketplace add dobrinov/wireframe</code>, then <code>/plugin install wireframe@dobrinov</code> and <code>/sketch setup</code>. <a href="https://github.com/dobrinov/wireframe">Source on GitHub</a>.</noscript>
 <script type="module">
-  import wireframeTour from './wireframe.tour.js';
-  wireframeTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './wireframe.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>

@@ -19,9 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./jsonme.css">
-<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -30,11 +29,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>{me} turns me.json and a folder of Markdown posts into a CV and blog, published from your own repo by a GitHub Action. <a href="https://dobrinov.github.io/jsonme/write/">Write your CV</a>, <a href="https://dobrinov.github.io/jsonme/example/">see an example</a> or <a href="https://github.com/dobrinov/jsonme/tree/main/me">read the code</a>.</noscript>
 <script type="module">
-  import jsonmeTour from './jsonme.tour.js';
-  jsonmeTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './jsonme.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>

@@ -18,9 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./schema.css">
-<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -29,11 +28,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>schema draws your database schema as an interactive ER diagram and shows every migration as a visual diff. <a href="https://dobrinov.github.io/schema/app/">Try it in your browser</a> or <a href="https://github.com/dobrinov/schema">get it on GitHub</a>.</noscript>
 <script type="module">
-  import schemaTour from './schema.tour.js';
-  schemaTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './schema.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>

@@ -19,9 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./investor.css">
-<style>html, body { margin: 0; background: #f7f7f5; } @media (prefers-color-scheme: dark) { html, body { background: #0c0c0e; } }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -30,11 +29,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>Investor plans, tracks and rehearses your investing decisions, in one encrypted file you keep. <a href="https://dobrinov.github.io/investor/app/">Open the app</a> or <a href="https://github.com/dobrinov/investor/releases/latest">download it</a>.</noscript>
 <script type="module">
-  import investorTour from './investor.tour.js';
-  investorTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './investor.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>

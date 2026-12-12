@@ -19,9 +19,8 @@
 <link rel="icon" href="./favicon.png" type="image/png" sizes="48x48">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="../_landing/landing.css" data-landing-css>
-<link rel="stylesheet" href="./tweak.css">
-<style>html, body { margin: 0; background: #f7f7f5; }</style>
+<link rel="stylesheet" href="../_landing/showcase.css">
+<style>html, body { margin: 0; }</style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
 <script>
@@ -30,11 +29,12 @@
 </script>
 </head>
 <body>
-<div id="tour"></div>
+<div id="page"></div>
 <noscript>Tweak is a Chrome extension that puts Claude Code in the browser. <a href="https://github.com/dobrinov/tweak">Get it on GitHub</a>.</noscript>
 <script type="module">
-  import tweakTour from './tweak.tour.js';
-  tweakTour('#tour').start();
+  import showcase from '../_landing/showcase.js';
+  import page from './tweak.page.js';
+  showcase('#page', page);
 </script>
 </body>
 </html>
