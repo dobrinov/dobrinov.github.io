@@ -1,12 +1,13 @@
-/* Film: the stage, its words and its controls. Set --fl-ground, --fl-deep, --fl-lift with the film's `colors`. */
-.fl { --fl-ground: #15171c; --fl-deep: #0b0c0f; --fl-lift: #2c3039; --fl-ink: #fff; --fl-soft: rgb(255 255 255 / .78); --fl-line: rgb(255 255 255 / .22); --fl-font: var(--sc-font, system-ui, sans-serif);
-  position: relative; display: flex; flex-direction: column; height: max(540px, 100svh); overflow: clip; background: var(--fl-deep); color: var(--fl-ink); font-family: var(--fl-font); }
+/* Film: the stage, its words and its controls. Set --fl-ground, --fl-deep, --fl-lift with the film's `colors`.
+   On a light ground also ink, soft and line, and for the buttons button and on; `title` is a font for the first and last words. */
+.fl { --fl-ground: #15171c; --fl-deep: #0b0c0f; --fl-lift: #2c3039; --fl-ink: #fff; --fl-soft: rgb(255 255 255 / .78); --fl-line: rgb(255 255 255 / .22); --fl-button: #fff; --fl-on: #15171c; --fl-title: inherit; --fl-font: var(--sc-font, system-ui, sans-serif);
+  position: relative; display: flex; flex-direction: column; height: max(540px, 100svh); container: fl / size; overflow: clip; background: var(--fl-deep); color: var(--fl-ink); font-family: var(--fl-font); }
 .fl *, .fl *::before, .fl *::after { box-sizing: border-box; }
 .fl [hidden] { display: none !important; }
 .fl-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: default; }
 .fl-ground { position: absolute; inset: 0; background: radial-gradient(90% 90% at 50% 0%, var(--fl-lift), transparent 70%), linear-gradient(var(--fl-ground), var(--fl-deep)); }
 .fl-stage::after { content: ''; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--fl-deep)); z-index: 0; }
-.fl-scenes, .fl-open, .fl-end { z-index: 1; }
+.fl-scenes, .fl-open, .fl-part, .fl-end { z-index: 1; }
 .fl-scenes, .fl-scene { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .fl-win { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .fl-slot { position: absolute; overflow: hidden; contain: layout paint; }
@@ -17,21 +18,35 @@
 .fl-ring { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #3b7dff; opacity: 0; }
 .fl-caret { position: absolute; width: 2px; background: currentColor; }
 
-/* the words under the product, over a shade so they read when it comes close */
-.fl-say { --shade: 0; position: absolute; inset: auto 0 0; height: 168px; }
-.fl-say::before { content: ''; position: absolute; inset: 0; opacity: var(--shade); background: linear-gradient(transparent, color-mix(in srgb, var(--fl-deep) 88%, transparent) 46%, var(--fl-deep)); }
-.fl-say p { position: absolute; left: 24px; right: 24px; bottom: 0; height: 96px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; text-wrap: balance;
-  font-size: clamp(20px, 2.5vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+/* a film shown inside another */
+.fl-shot > .fl { height: 100%; min-height: 0; }
+
+/* The words over the product: read, then watch. Where the product comes under them they stand on a ground of their own. */
+.fl-say { --shade: 0; position: absolute; inset: 0 0 auto; height: var(--fl-words, 120px); }
+.fl-say::before { content: ''; position: absolute; inset: 0 0 -4px; opacity: var(--shade); background: linear-gradient(var(--fl-ground) calc(100% - 14px), transparent); }
+.fl-say p { position: absolute; inset: calc(12px + var(--fl-named, 0px)) 24px 10px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; text-wrap: balance;
+  font-size: clamp(21px, 2.7cqw, 40px); line-height: 1.12; font-weight: 650; letter-spacing: -.02em; }
+.fl-about { position: absolute; left: 24px; right: 24px; top: 18px; text-align: center; font-size: 14.5px; line-height: 1.2; font-weight: 600; color: var(--fl-soft); }
 .fl-keys { display: inline-flex; gap: 6px; flex: none; }
 .fl-keys kbd { --down: 0; display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 .38em; border-radius: .34em; background: #fff; color: #15171c; font: 650 .82em/1 var(--fl-font); box-shadow: 0 calc(4px - 3px * var(--down)) 0 rgb(200 208 235); }
 
 /* the first and the last picture */
 .fl-open, .fl-end { position: absolute; inset: 0; display: grid; justify-items: center; text-align: center; padding: 0 24px; }
+/* what the next chapter is about; --fl-goes is what goes along the line */
+.fl-part { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; pointer-events: none; }
+.fl-part .fl-name { max-width: 16em; font-size: clamp(36px, 5.2cqw, 76px); }
+.fl-part ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 26px 0 0; padding: 0; list-style: none; font-size: clamp(16px, 1.5cqw, 20px); font-weight: 500; color: var(--fl-soft); }
+.fl-way { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(720px, 90cqw); margin: 34px auto 48px; padding: 18px 0 0; list-style: none; font-size: clamp(15px, 1.4cqw, 19px); font-weight: 600; text-align: center; color: var(--fl-soft); }
+.fl-way::before { content: ''; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 0; height: 3px; border-radius: 2px; background: var(--fl-ink); }
+/* A stop is a mark under the line, down to its name. What goes along it stays above. */
+.fl-way li:not(.fl-goes) { position: relative; } .fl-way li:not(.fl-goes)::after { content: ''; position: absolute; left: 50%; top: -18px; width: 3px; height: 10px; margin-left: -1.5px; border-radius: 0 0 2px 2px; background: var(--fl-ink); }
+.fl-way .is-now { font-weight: 750; color: var(--fl-ink); }
+.fl-way .fl-goes { position: absolute; top: 1.5px; width: 0; height: 0; } .fl-goes::before { content: ''; position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--fl-button, #fff); }
 .fl-open { align-items: start; padding-top: clamp(56px, 11%, 104px); }
 .fl-end { align-items: center; }
-.fl-open h1, .fl-name { margin: 0; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-size: clamp(42px, 6.4vw, 92px); text-wrap: balance; color: var(--fl-ink); font-family: inherit; }
+.fl-open h1, .fl-name { margin: 0; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-size: clamp(42px, 6.4cqw, 92px); text-wrap: balance; color: var(--fl-ink); font-family: var(--fl-title, inherit); }
 .fl-eyebrow { margin: 0 0 14px; font-size: 14.5px; font-weight: 500; color: var(--fl-soft); text-wrap: balance; }
-.fl-lede { margin: 18px auto 0; max-width: 620px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: var(--fl-soft); text-wrap: balance; }
+.fl-lede { margin: 18px auto 0; max-width: 620px; font-size: clamp(16px, 1.5cqw, 20px); line-height: 1.45; color: var(--fl-soft); text-wrap: balance; }
 .fl-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .fl-end img { display: block; margin: 0 auto 22px; }
 .fl .fl-scroll { position: absolute; bottom: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 16px; font-size: 15px; font-weight: 500; color: var(--fl-soft); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .5s, color .15s; }
@@ -40,31 +55,62 @@
 .fl-scroll svg { width: 22px; height: 22px; animation: fl-nudge 1.8s ease-in-out infinite; }
 @keyframes fl-nudge { 0%, 55%, 100% { transform: none; } 28% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .fl-scroll svg { animation: none; } }
-@media (max-height: 700px) { .fl-end { padding-bottom: 52px; } .fl-end img { width: 96px; height: 96px; margin-bottom: 14px; } }
-.fl .fl-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 9px; background: #fff; color: #15171c; font-size: 15.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.fl .fl-btn:hover { background: #e6e9f2; }
+@container fl (max-height: 700px) { .fl-end { padding-bottom: 52px; } .fl-end img { width: 96px; height: 96px; margin-bottom: 14px; } }
+/* how long until it starts; standing still, a way to start it */
+.fl .fl-soon { display: inline-grid; grid-template-columns: 44px auto; align-items: center; gap: 12px; min-height: 52px; margin-top: 18px; padding: 4px 18px 4px 4px; border: 0; border-radius: 26px; background: none; color: var(--fl-ink); font: 600 17px/1.2 var(--fl-font); font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; }
+.fl .fl-soon:hover { background: color-mix(in srgb, var(--fl-ink) 9%, transparent); }
+.fl-soon svg, .fl-soon b { grid-area: 1 / 1; }
+.fl-soon svg { width: 44px; height: 44px; } .fl-soon circle { fill: none; stroke: var(--fl-line); stroke-width: 2.6; transform: rotate(-90deg); transform-origin: 50% 50%; } .fl-soon path { fill: currentColor; }
+.fl-soon .fl-left { stroke: var(--fl-ink); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--left, 1)); }
+.fl-soon b { justify-self: center; font-size: 22px; font-weight: 750; }
+.fl-soon.is-counting path, .fl-soon:not(.is-counting) .fl-left { display: none; }
+.fl button.fl-btn { border: 0; cursor: pointer; font-family: inherit; }
+.fl .fl-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 9px; background: var(--fl-button, #fff); color: var(--fl-on, #15171c); font-size: 15.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.fl .fl-btn:hover { background: color-mix(in srgb, var(--fl-button, #fff) 88%, var(--fl-on, #2a3a7c)); }
 .fl .fl-btn.is-quiet { background: transparent; color: var(--fl-ink); box-shadow: inset 0 0 0 1px var(--fl-line); }
-.fl .fl-btn.is-quiet:hover { background: rgb(255 255 255 / .1); }
+.fl .fl-btn.is-quiet:hover { background: color-mix(in srgb, var(--fl-ink) 10%, transparent); }
 .fl .fl-btn.is-small { min-height: 38px; padding: 0 15px; font-size: 14px; }
 
 /* play, chapters, and the one thing to do */
 .fl-bar { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 14px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 24px 14px; }
-.fl-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; }
-.fl-play:hover { background: rgb(255 255 255 / .24); }
-.fl-play svg { width: 16px; height: 16px; fill: currentColor; }
+.fl-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--fl-ink) 14%, transparent); color: var(--fl-ink); cursor: pointer; }
+.fl-play:hover { background: color-mix(in srgb, var(--fl-ink) 24%, transparent); }
+.fl-play svg, .fl-step svg { width: 16px; height: 16px; fill: currentColor; }
+.fl-moves { flex: none; display: flex; align-items: center; gap: 2px; }
+.fl-step { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--fl-soft); cursor: pointer; }
+.fl-step:hover { color: var(--fl-ink); background: color-mix(in srgb, var(--fl-ink) 9%, transparent); } .fl-step svg { width: 15px; height: 15px; }
 .fl-now { display: none; }
-.fl-chapters { flex: 1; min-width: 0; display: flex; gap: 6px; }
-.fl-chapters button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--fl-soft); font: 500 13px/1.2 var(--fl-font); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-.fl-chapters span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fl-chapters button:hover, .fl-chapters button[aria-current] { color: #fff; }
+.fl-chapters { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fl-chapters button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--fl-soft); font: 500 13px/1.2 var(--fl-font); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+.fl-chapters button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-chapters button:hover, .fl-chapters button[aria-current] { color: var(--fl-ink); }
 .fl-chapters button[aria-current] { font-weight: 650; }
-.fl-chapters i { display: block; height: 3px; border-radius: 2px; background: var(--fl-line); overflow: hidden; }
-.fl-chapters i b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
-.fl :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+/* The line is thin, but what can be pressed around it isn't. */
+.fl-chapters em { display: flex; gap: 3px; padding: 11px 0; }
+.fl-chapters i { display: block; flex: 1 1 0; min-width: 0; height: 3px; border-radius: 2px; background: var(--fl-line); position: relative; }
+.fl-chapters i b { display: block; height: 100%; border-radius: inherit; background: var(--fl-ink); transform: scaleX(0); transform-origin: 0 50%; }
+.fl-chapters i::before { content: ''; position: absolute; inset: 0; border-radius: inherit; } .fl-chapters em:hover i::before, .fl-chapters.is-held i::before { inset: -1.5px 0; background: var(--fl-line); }
+.fl-chapters i.is-now::after { content: ''; position: absolute; left: calc(var(--k, 0) * 100%); top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--fl-ink); }
+.fl-chapters em:hover i.is-now::after, .fl-chapters.is-held i.is-now::after { scale: 1.25; }
+.fl-peek { position: absolute; bottom: calc(100% + 2px); z-index: 3; display: flex; gap: 10px; width: max-content; max-width: min(340px, 90cqw); padding: 9px 13px; border-radius: 8px; background: #15171c; color: #fff; font-size: 14.5px; line-height: 1.3; font-weight: 500; transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .18); }
+.fl-peek span { overflow: visible; white-space: normal; } .fl-peek b { font-variant-numeric: tabular-nums; }
+.fl :focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 3px; border-radius: 6px; }
 .fl-play:focus-visible { border-radius: 50%; }
-@media (max-width: 1100px) { .fl-now { display: block; flex: none; width: 104px; font-size: 13.5px; font-weight: 600; } .fl-chapters span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } .fl-chapters { gap: 4px; } }
-@media (max-width: 719px) {
-  .fl-say { height: 130px; } .fl-say p { height: 100px; gap: 10px; left: 16px; right: 16px; flex-direction: column; justify-content: center; font-size: 20px; }
-  .fl-bar { padding: 6px 14px 10px; gap: 10px; flex-wrap: wrap; } .fl-chapters { order: 3; flex-basis: 100%; } .fl-chapters button { min-height: 24px; } .fl-now { flex: 1; width: auto; }
+/* the speed and the languages: the menus open upwards */
+.fl-menu { position: relative; flex: none; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fl-menu summary { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; list-style: none; } .fl-menu summary::-webkit-details-marker { display: none; }
+.fl-menu summary::after { content: ''; width: 7px; height: 7px; margin-top: 4px; border: solid currentColor; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.fl-menu[open] summary::after { margin-top: -4px; transform: rotate(225deg); }
+.fl-menu ul { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 4; min-width: 180px; margin: 0; padding: 6px; border-radius: 10px; background: #fff; color: #15171c; box-shadow: 0 0 0 1px rgb(0 0 0 / .14), 0 14px 34px rgb(0 0 0 / .22); list-style: none; } .fl-speed ul { min-width: 96px; }
+.fl-menu :is(a, li button) { display: flex; align-items: center; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.fl-menu :is(a, li button):hover { background: #eef0f4; } .fl-menu :is([aria-current], [aria-pressed=true]) { background: #15171c; color: #fff; }
+@container fl (max-width: 1100px) { .fl-now { display: block; flex: none; width: 104px; font-size: 13.5px; font-weight: 600; } .fl-chapters button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } .fl-chapters { gap: 4px; }
+  /* With a few chapters their names always fit over the line. */
+  .is-few .fl-now { display: none; } .is-few .fl-chapters button span { position: static; width: auto; height: auto; clip-path: none; } }
+@container fl (max-width: 719px) {
+  .fl-say p { gap: 10px; left: 16px; right: 16px; flex-direction: column; font-size: 21px; } .fl-about { top: 14px; }
+  .fl-bar { padding: 4px 14px 8px; gap: 2px 12px; flex-wrap: wrap; justify-content: space-between; } .fl-chapters { order: -1; flex-basis: 100%; } .fl-chapters button { min-height: 40px; }
+  .fl-now { flex: 1; width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fl-step[data-by="1"] { display: none; } .fl .fl-soon { margin-top: 12px; }
   .fl-lede { margin-top: 12px; } .fl-acts { margin-top: 18px; } .fl-end img { width: 112px; height: 112px; }
 }
+@container fl (max-width: 380px) { .fl-bar { column-gap: 7px; } .fl-step { width: 34px; } .fl-bar .fl-btn.is-small { padding: 0 11px; font-size: 13.5px; } .fl-menu { font-size: 14px; } .fl-menu summary { gap: 5px; } }

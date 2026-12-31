@@ -1,0 +1,40 @@
+title: Tool library
+rethought: 0.83.1
+perspectives: product
+
+mindmap idea: Tool library [layout: both, x: 830, y: 60] {
+  Borrow
+    Find one nearby
+    Book a day
+    Bring it back
+  Lend
+    Take a photo
+    Say when it’s free
+  Trust
+    Neighbours only
+    A small deposit
+  Pay
+    Free to join
+    Deposits by card
+}
+
+screen book: Book [x: 0, y: 0] {
+  header: Drill
+  image: Photo
+  date: Saturday 6 March
+  text: €20 deposit, back on Sunday
+  button pay: Book it [green]
+}
+
+gantt plan: Plan [start: 2027-01-11, scale: week, x: 470, y: 230] {
+  Try it on paper [1w]
+  Borrow and book [3w, id: build]
+  Deposits [3w, after: build, orange]
+  One street tries it [2w, after: deposits, id: trial]
+  Open to everyone [after: trial, milestone, green, id: launch]
+}
+
+adr deposit: Take a deposit, not a fee [accepted, w: 560, x: 470, y: 560] {
+  context: People want their drill back, and paying to borrow feels wrong.
+  decision: €20 on a card, returned the day the tool is.
+}

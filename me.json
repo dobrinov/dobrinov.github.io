@@ -480,9 +480,9 @@
       "vibecoded": true
     },
     {
-      "name": "Dzhambaz",
-      "description": "A Chrome extension that shows the real market price of a car on Bulgarian listing sites.",
-      "url": "https://dobrinov.github.io/dzhambaz/",
+      "name": "Cartale",
+      "description": "For buying, owning and selling a car. A Chrome and Firefox extension searches Bulgaria's car sites at once, shows which cars are below the expected price, and writes and posts your ad when you sell. The website keeps a diary of the cars you own. Formerly Dzhambaz.",
+      "url": "https://cartale.eu/",
       "startDate": "2026-03",
       "vibecoded": true
     },

@@ -1,0 +1,5 @@
+[
+  {"op":"add_outline","parent":"borrow","outline":"Find one nearby\nBook a day\nBring it back"},
+  {"op":"add_outline","parent":"lend","outline":"Take a photo\nSay when it’s free"},
+  {"op":"add_outline","parent":"idea","outline":"Trust\n  Neighbours only\n  A small deposit\nPay\n  Free to join\n  Deposits by card"}
+]

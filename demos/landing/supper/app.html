@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Supper: a made-up product for Landing's film. It works: drag a dish to a day, change how many eat, tick the shopping. ?look=dark is its later look. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Supper</title>
+<style>
+  :root { --paper: #fffdf8; --side: #fbf3e6; --ink: #2b1a14; --soft: #7b655a; --line: #eadfce; --go: #b9331f; --new: #ffe9a8; --card: #fff; }
+  [data-look=dark] { --paper: #1f2b26; --side: #18221e; --ink: #f3f0e4; --soft: #a9b8ad; --line: #34443c; --go: #e2a33a; --new: #4b4a1f; --card: #28372f; }
+  * { box-sizing: border-box; margin: 0; } body { height: 100vh; background: var(--paper); color: var(--ink); font: 15px/1.35 Geist, system-ui, sans-serif; display: grid; grid-template: 64px 1fr / 218px 1fr 262px; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 22px; border-bottom: 1px solid var(--line); }
+  header b { font-size: 21px; letter-spacing: -.03em; color: var(--go); } header span { flex: 1; color: var(--soft); }
+  .eat { display: flex; align-items: center; gap: 4px; } .eat output { min-width: 62px; text-align: center; font-weight: 600; } .eat button { width: 34px; height: 34px; border-radius: 50%; background: var(--side); font-size: 19px; line-height: 1; }
+  h2 { font-size: 15px; font-weight: 650; padding: 18px 0 10px; }
+  aside { background: var(--side); padding: 0 18px; } .dish { display: flex; align-items: center; gap: 11px; padding: 7px 8px; margin: 0 -8px 4px; border-radius: 10px; font-weight: 500; cursor: grab; } .dish svg { flex: none; width: 46px; height: 46px; }
+  main { padding: 0 26px; } .day { display: grid; grid-template-columns: 58px 1fr; align-items: center; height: 63px; border-top: 1px solid var(--line); } .day:first-of-type { border-top: 0; } .day > span { color: var(--soft); font-weight: 500; }
+  .meal { display: flex; align-items: center; gap: 13px; font-size: 16.5px; font-weight: 600; } .meal svg { width: 48px; height: 48px; } .none { height: 44px; border: 1.5px dashed var(--line); border-radius: 10px; } .over .none { border-color: var(--go); background: var(--new); }
+  .list ul { padding: 0; } .list { padding: 0 20px; border-left: 1px solid var(--line); } .list li { list-style: none; display: flex; gap: 10px; align-items: center; padding: 6.500px 8px; margin: 0 -8px; border-radius: 7px; } .list li::before { content: ''; width: 16px; height: 16px; border: 1.500px solid var(--soft); border-radius: 5px; } .list li.got { color: var(--soft); text-decoration: line-through; } .list li.got::before { background: var(--go); border-color: var(--go); }
+  .list li span { flex: 1; } .list li em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; } .list li.new { background: var(--new); }
+</style></head>
+<body>
+<header><b>Supper</b><span>12 to 18 October</span><div class="eat"><button aria-label="Fewer">−</button><output></output><button class="more" aria-label="More">+</button></div></header>
+<aside><h2>Dishes</h2></aside><main><h2>This week</h2></main><section class="list"><h2>To buy</h2><ul></ul></section>
+<script>
+  const look = new URLSearchParams(location.search).get('look'); if (look) document.documentElement.dataset.look = look;
+  // A plate and what is on it: [colour, x, y, size] …
+  const plate = (food) => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff" stroke="#d9cdbb"/><circle cx="24" cy="24" r="17" fill="#f4eee3"/>${food.map(([c, x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}</svg>`;
+  const DISHES = {
+    pasta: ['Tomato pasta', [['#f0c25e', 24, 24, 14], ['#d2422c', 22, 22, 9], ['#d2422c', 29, 27, 5], ['#4d8b3b', 20, 19, 2.5], ['#4d8b3b', 27, 24, 2.5]], { Spaghetti: [100, 'g'], Tomatoes: [200, 'g'], Basil: [.5, 'bunch'] }],
+    curry: ['Green curry', [['#fff', 17, 24, 9], ['#7fae4a', 29, 25, 11], ['#5b8a30', 31, 21, 3], ['#e9d9a8', 26, 29, 3], ['#c8432e', 32, 28, 2]], { Rice: [75, 'g'], 'Coconut milk': [100, 'ml'], 'Green beans': [80, 'g'] }],
+    tacos: ['Fish tacos', [['#f2c76b', 18, 21, 9], ['#f2c76b', 29, 28, 9], ['#fff', 19, 19, 4], ['#7b2f63', 30, 25, 4], ['#5f9a3c', 23, 24, 3], ['#5f9a3c', 33, 30, 2.5]], { Tortillas: [3, ''], Cod: [125, 'g'], 'Red cabbage': [60, 'g'] }],
+    soup: ['Lentil soup', [['#c9762b', 24, 24, 15], ['#dd9448', 21, 21, 7], ['#f7efe0', 28, 26, 4], ['#4d8b3b', 22, 27, 2]], { Lentils: [80, 'g'], Carrots: [1, ''], Cumin: [.5, 'tsp'] }],
+    squash: ['Roast squash', [['#e98b2a', 18, 20, 8], ['#e98b2a', 29, 27, 9], ['#f3ab55', 27, 25, 4], ['#efe7d6', 20, 30, 4], ['#5b2a4e', 31, 17, 3], ['#4d8b3b', 24, 17, 2.5]], { Squash: [.5, ''], Feta: [50, 'g'], Walnuts: [20, 'g'] }],
+    omelette: ['Omelette', [['#f6cf52', 23, 25, 13], ['#fbe28a', 20, 22, 6], ['#4d8b3b', 28, 28, 2.5], ['#4d8b3b', 22, 30, 2], ['#c8432e', 33, 20, 3]], { Eggs: [3, ''], Butter: [10, 'g'], Chives: [.25, 'bunch'] }],
+  };
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], week = { Mon: 'pasta', Tue: 'soup', Wed: 'squash', Sat: 'curry' }; let eat = 2, fresh = null;
+  const $ = (s) => document.querySelector(s), amount = (n, unit) => `${unit === 'g' || unit === 'ml' ? Math.round(n) : Math.ceil(n)}${unit ? ' ' + (unit === 'bunch' && n > 1 ? 'bunches' : unit) : ''}`;
+  const draw = () => {
+    $('output').textContent = `For ${eat}`;
+    $('aside').innerHTML = '<h2>Dishes</h2>' + Object.entries(DISHES).map(([k, [name, food]]) => `<div class="dish" data-dish="${k}">${plate(food)}${name}</div>`).join('');
+    $('main').innerHTML = '<h2>This week</h2>' + DAYS.map((d) => `<div class="day" data-day="${d}"><span>${d}</span>${week[d] ? `<div class="meal">${plate(DISHES[week[d]][1])}${DISHES[week[d]][0]}</div>` : '<div class="none"></div>'}</div>`).join('');
+    const buy = {}; for (const d of DAYS) for (const [what, [n, unit]] of Object.entries(DISHES[week[d]]?.[2] || {})) (buy[what] ||= { n: 0, unit, day: d }).n += n * eat;
+    $('.list ul').innerHTML = Object.entries(buy).sort(([, a], [, b]) => (b.day === fresh) - (a.day === fresh)).map(([what, b]) => `<li${b.day === fresh ? ' class="new"' : ''}><span>${what}</span><em>${amount(b.n, b.unit)}</em></li>`).join('');
+  };
+  const put = (day, dish) => { week[day] = dish; fresh = day; draw(); }, feed = (n) => { eat = Math.max(1, n); fresh = null; draw(); };
+  $('.eat').onclick = (e) => { const b = e.target.closest('button'); if (b) feed(eat + (b.className ? 1 : -1)); };
+  $('.list').onclick = (e) => e.target.closest('li')?.classList.toggle('got');
+  let held = null;
+  addEventListener('pointerdown', (e) => { const d = e.target.closest('.dish'); if (d) { held = d.cloneNode(true); held.classList.add('held'); held.style.cssText = `position:fixed;pointer-events:none;background:var(--card);box-shadow:0 8px 24px rgb(0 0 0/.18);margin:0;padding-right:16px`; document.body.append(held); e.preventDefault(); move(e); } });
+  const move = (e) => { if (!held) return; held.style.left = `${e.clientX - 30}px`; held.style.top = `${e.clientY - 30}px`; for (const d of document.querySelectorAll('.day')) d.classList.toggle('over', d === e.target.closest?.('.day')); };
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', (e) => { if (!held) return; const day = e.target.closest?.('.day'), dish = held.dataset.dish; held.remove(); held = null; if (day) put(day.dataset.day, dish); else draw(); });
+  draw(); window.supper = { put, feed };
+</script>
+</body></html>
