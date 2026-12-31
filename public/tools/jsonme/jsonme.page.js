@@ -42,7 +42,7 @@ export default {
   install: {
     cta: 'Get started',
     title: 'Your CV, live in about ten minutes.',
-    body: 'You need a GitHub account. Your AI writes me.json from your LinkedIn PDF, the write page checks it and previews it, and a push publishes it to your-name.github.io.',
+    body: 'You need a GitHub account. Your AI writes me.json from your LinkedIn PDF, the write page checks it and previews it, and a push publishes it to your-name.github.io/my-cv.',
     links: [
       { label: 'Write your CV with AI', href: HOME + 'write/', icon: 'arrow' },
       { label: 'See an example CV', href: HOME + 'example/' },
@@ -50,9 +50,10 @@ export default {
     ],
     note: 'On GitLab, the template’s .gitlab-ci.yml publishes to GitLab Pages instead.',
     steps: [
-      { title: 'Copy the template', cmd: 'git clone https://github.com/dobrinov/jsonme', body: 'Copy me/template into a new folder: a starter me.json, a sample post and the publish workflow.', link: { label: 'The template', href: REPO + '/tree/main/me/template' } },
-      { title: 'Write your me.json', body: 'With the prompt on the write page, or by hand: your editor autocompletes it from the schema.', link: { label: 'The format', href: REPO + '/tree/main/me#format' } },
-      { title: 'Push it to GitHub', cmd: 'gh repo create my-cv --public --source . --push', body: 'The workflow builds the site and turns on GitHub Pages.' },
+      { title: 'Copy the template', cmd: 'git clone --depth 1 https://github.com/dobrinov/jsonme && cp -R jsonme/me/template my-cv && cd my-cv', body: 'A new folder with a starter me.json, a sample post and the publish workflow.', link: { label: 'The template', href: REPO + '/tree/main/me/template' } },
+      { title: 'Write your me.json', body: 'With the prompt on the write page, or by hand: your editor autocompletes it from the schema. Save it over the starter me.json.', link: { label: 'The format', href: REPO + '/tree/main/me#format' } },
+      { title: 'Push it to GitHub', cmd: 'git init -b main && git add -A && git commit -m "My CV" && gh repo create my-cv --public --source . --push', body: 'Creates a public repo with your CV in it.' },
+      { title: 'Turn on GitHub Pages', cmd: "gh api -X POST 'repos/{owner}/{repo}/pages' -f build_type=workflow", body: 'Or choose GitHub Actions under Settings → Pages. Your CV is live about a minute later. Name the repo your-name.github.io to have it at that address.' },
     ],
   },
   more: moreTools('jsonme'),
