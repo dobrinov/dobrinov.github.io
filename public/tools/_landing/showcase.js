@@ -3,6 +3,8 @@
 // shows what you type, what appears on screen and what was done, and every section is one click
 // from Install. Screens are drawn from a small kit of fake UI parts (see SCREENS below).
 //
+// With `film` (from film.js), the hero is a film of the product instead.
+//
 //   import { showcase } from './showcase.js';
 //   showcase('#page', { name, icon, accent, hero, how, features, contrast, install, facts, more });
 
@@ -29,7 +31,6 @@ function h(tag, attrs, ...kids) {
 const ICONS = {
   copy: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
   check: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  back: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   down: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   github: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>',
@@ -189,21 +190,13 @@ function themeSwitch(key) {
   return wrap;
 }
 
-function topbar(d, ids) {
-  const site = d.site;
-  if (site) {
-    return h('header', { class: 'sc-top is-site' }, h('div', { class: 'sc-wrap sc-top-in' },
-      h('a', { class: 'sc-brand', href: site.href || '/' }, site.avatar ? h('img', { class: 'is-avatar', src: site.avatar, alt: '', width: 32, height: 32 }) : null, h('span', { class: 'sc-hide-sm' }, site.name)),
-      site.links ? h('nav', { class: 'sc-seg', 'aria-label': 'Site' }, site.links.map((l) => h('a', { href: l.href, ...(l.current ? { 'aria-current': 'page' } : {}) }, l.label))) : null,
-      h('div', { class: 'sc-top-cta' }, site.themeKey !== false ? themeSwitch(site.themeKey || 'me-theme') : null)));
-  }
-  const links = [['how', 'How it works'], ['features', 'Features'], ['install', 'Install']].filter(([id]) => ids.includes(id));
-  return h('header', { class: 'sc-top' }, h('div', { class: 'sc-wrap sc-top-in' },
-    h('a', { class: 'sc-brand', href: '#top' }, d.icon ? h('img', { src: d.icon, alt: '', width: 30, height: 30 }) : null, h('span', null, d.name)),
-    h('nav', { class: 'sc-nav', 'aria-label': 'Sections' }, links.map(([id, label]) => h('a', { href: '#' + id }, label))),
-    h('div', { class: 'sc-top-cta' },
-      d.repo ? h('a', { class: 'sc-btn is-ghost sc-hide-sm', href: d.repo, rel: 'noopener', 'aria-label': d.name + ' on GitHub' }, ic('github'), 'GitHub') : null,
-      h('a', { class: 'sc-btn is-primary', href: '#install' }, (d.install && d.install.cta) || 'Install'))));
+// The bar of the site a page belongs to, for a list of tools. The Showcase pages themselves have no header:
+// the way back and the rest are in the footer.
+export function siteBar(site) {
+  return h('header', { class: 'sc-top is-site' }, h('div', { class: 'sc-wrap sc-top-in' },
+    h('a', { class: 'sc-brand', href: site.href || '/' }, site.avatar ? h('img', { class: 'is-avatar', src: site.avatar, alt: '', width: 32, height: 32 }) : null, h('span', { class: 'sc-hide-sm' }, site.name)),
+    site.links ? h('nav', { class: 'sc-seg', 'aria-label': 'Site' }, site.links.map((l) => h('a', { href: l.href, ...(l.current ? { 'aria-current': 'page' } : {}) }, l.label))) : null,
+    h('div', { class: 'sc-top-cta' }, site.themeKey !== false ? themeSwitch(site.themeKey || 'me-theme') : null)));
 }
 
 function problem(d) {
@@ -247,11 +240,6 @@ function updated(d) {
   return el;
 }
 
-// On a site page, the way back to the list of tools: d.back, or the “More tools” list's link.
-function backLink(d) {
-  const b = d.back || (d.site && d.more && d.more.href ? { label: d.more.all || 'All tools', href: d.more.back || d.more.href } : null);
-  return b ? h('a', { class: 'sc-back', href: b.href }, ic('back'), b.label) : null;
-}
 function hero(d) {
   const x = d.hero;
   const run = x.run;
@@ -263,7 +251,6 @@ function hero(d) {
       run.done ? h('div', { class: 'sc-run-step is-done' }, h('span', { class: 'sc-run-ok' }, '●'), h('span', null, run.done)) : null)) : null;
   return h('section', { id: 'top', class: 'sc-hero' }, h('div', { class: 'sc-wrap sc-hero-in' },
     h('div', { class: 'sc-hero-copy' },
-      backLink(d),
       d.site ? h('div', { class: 'sc-ident' }, d.icon ? h('img', { src: d.icon, alt: '', width: 48, height: 48 }) : null, h('div', null, h('b', null, d.name), x.eyebrow ? h('span', null, x.eyebrow) : null, updated(d)))
         : x.eyebrow ? h('span', { class: 'sc-eyebrow' }, x.eyebrow) : null,
       h('h1', null, x.title),
@@ -362,6 +349,17 @@ function features(d, reduced) {
   return sec;
 }
 
+// Everything the tool does, in words, grouped. An item with `at` has a button that plays its chapter of the film.
+function everything(d) {
+  const x = d.everything;
+  return h('section', { id: 'everything', class: 'sc-every' }, h('div', { class: 'sc-wrap sc-stack' },
+    h('h2', null, x.title), x.lede ? h('p', { class: 'sc-sub' }, x.lede) : null,
+    x.groups.map((g) => h('div', { class: 'sc-every-group' }, h('h3', null, g.title),
+      h('dl', null, g.items.map((i) => h('div', null,
+        h('dt', null, h('span', null, i.title), i.keys ? h('kbd', null, i.keys) : null),
+        h('dd', null, i.body, i.at && d.film ? h('button', { type: 'button', class: 'sc-watch', 'aria-label': `Watch: ${i.title}`, onclick: () => d.film.watch(i.at) }, ic('play'), 'Watch') : null))))))));
+}
+
 function contrast(d) {
   const x = d.contrast;
   return h('section', { class: 'sc-contrast-sec' }, h('div', { class: 'sc-wrap sc-stack' },
@@ -420,14 +418,18 @@ function facts(d) {
     h('dl', { class: 'sc-facts' }, d.facts.map((f) => h('div', { class: 'sc-fact' }, h('dt', null, f.value), h('dd', null, f.label))))));
 }
 
-function more(d) {
-  const x = d.more;
+function foot(d) {
+  const x = d.more, site = d.site;
   return h('footer', { class: 'sc-more' }, h('div', { class: 'sc-wrap sc-stack' },
-    h('div', { class: 'sc-head-row' }, h('h2', { class: 'is-sm' }, x.title || 'More tools'), x.href ? h('a', { href: x.href, class: 'sc-link' }, x.all || 'All tools', ic('arrow')) : null),
-    h('ul', { class: 'sc-tools' }, x.tools.map((t) => h('li', null, h('a', { class: 'sc-tool', href: t.href },
+    x ? h('div', { class: 'sc-head-row' }, h('h2', { class: 'is-sm' }, x.title || 'More tools'), x.href ? h('a', { href: x.back || x.href, class: 'sc-link' }, x.all || 'All tools', ic('arrow')) : null) : null,
+    x ? h('ul', { class: 'sc-tools' }, x.tools.map((t) => h('li', null, h('a', { class: 'sc-tool', href: t.href },
       t.icon ? h('img', { src: t.icon, alt: '', width: 36, height: 36 }) : null,
-      h('span', null, h('b', null, t.name), h('span', null, t.tagline)))))),
-    h('div', { class: 'sc-foot' }, h('span', null, d.footer || ''), d.repo ? h('a', { href: d.repo, rel: 'noopener' }, 'Source on GitHub') : null)));
+      h('span', null, h('b', null, t.name), h('span', null, t.tagline)))))) : null,
+    h('div', { class: 'sc-foot' }, h('span', null, d.footer || d.name),
+      h('div', { class: 'sc-foot-links' },
+        d.repo ? h('a', { href: d.repo, rel: 'noopener' }, 'Source on GitHub') : null,
+        site ? h('a', { href: site.href || '/' }, site.name) : null,
+        site && site.themeKey !== false ? themeSwitch(site.themeKey || 'me-theme') : null))));
 }
 
 // ---------- the hero run: types the prompt, then shows the steps ----------
@@ -452,7 +454,6 @@ function playRun(root, reduced) {
 }
 
 // The site's top bar on its own, for a site page that is not a showcase (such as the list of tools).
-export const siteBar = (site) => topbar({ site }, []);
 
 export function showcase(target, d) {
   const root = typeof target === 'string' ? document.querySelector(target) : target;
@@ -461,19 +462,18 @@ export function showcase(target, d) {
   const accent = ACCENTS[d.accent] || d.accent || ACCENTS.blue;
   root.classList.add('sc-page');
   root.style.setProperty('--sc-accent', accent);
-  const ids = [d.how && 'how', d.features && 'features', d.install && 'install'].filter(Boolean);
   root.replaceChildren(
-    topbar(d, ids),
     h('main', null,
-      hero(d),
+      d.film ? d.film.mount({ below: true }) : hero(d),
       d.problem ? problem(d) : null,
+      d.everything ? everything(d) : null,
       d.how ? how(d) : null,
       d.features ? features(d, reduced) : null,
       d.contrast ? contrast(d) : null,
       d.facts ? facts(d) : null,
       d.install ? install(d) : null),
-    d.more ? more(d) : null);
-  playRun(root, reduced);
+    foot(d));
+  if (d.film) d.film.begin(); else playRun(root, reduced);
   return root;
 }
 

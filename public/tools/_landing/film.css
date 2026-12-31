@@ -1,0 +1,70 @@
+/* Film: the stage, its words and its controls. Set --fl-ground, --fl-deep, --fl-lift with the film's `colors`. */
+.fl { --fl-ground: #15171c; --fl-deep: #0b0c0f; --fl-lift: #2c3039; --fl-ink: #fff; --fl-soft: rgb(255 255 255 / .78); --fl-line: rgb(255 255 255 / .22); --fl-font: var(--sc-font, system-ui, sans-serif);
+  position: relative; display: flex; flex-direction: column; height: max(540px, 100svh); overflow: clip; background: var(--fl-deep); color: var(--fl-ink); font-family: var(--fl-font); }
+.fl *, .fl *::before, .fl *::after { box-sizing: border-box; }
+.fl [hidden] { display: none !important; }
+.fl-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: default; }
+.fl-ground { position: absolute; inset: 0; background: radial-gradient(90% 90% at 50% 0%, var(--fl-lift), transparent 70%), linear-gradient(var(--fl-ground), var(--fl-deep)); }
+.fl-stage::after { content: ''; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--fl-deep)); z-index: 0; }
+.fl-scenes, .fl-open, .fl-end { z-index: 1; }
+.fl-scenes, .fl-scene { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.fl-win { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fl-slot { position: absolute; overflow: hidden; contain: layout paint; }
+.fl-shot { position: absolute; inset: 0; }
+.fl-hand { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.fl-hand > div { position: absolute; left: 0; top: 0; }
+.fl-hand > div > svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); }
+.fl-ring { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #3b7dff; opacity: 0; }
+.fl-caret { position: absolute; width: 2px; background: currentColor; }
+
+/* the words under the product, over a shade so they read when it comes close */
+.fl-say { --shade: 0; position: absolute; inset: auto 0 0; height: 168px; }
+.fl-say::before { content: ''; position: absolute; inset: 0; opacity: var(--shade); background: linear-gradient(transparent, color-mix(in srgb, var(--fl-deep) 88%, transparent) 46%, var(--fl-deep)); }
+.fl-say p { position: absolute; left: 24px; right: 24px; bottom: 0; height: 96px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; text-wrap: balance;
+  font-size: clamp(20px, 2.5vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.fl-keys { display: inline-flex; gap: 6px; flex: none; }
+.fl-keys kbd { --down: 0; display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 .38em; border-radius: .34em; background: #fff; color: #15171c; font: 650 .82em/1 var(--fl-font); box-shadow: 0 calc(4px - 3px * var(--down)) 0 rgb(200 208 235); }
+
+/* the first and the last picture */
+.fl-open, .fl-end { position: absolute; inset: 0; display: grid; justify-items: center; text-align: center; padding: 0 24px; }
+.fl-open { align-items: start; padding-top: clamp(56px, 11%, 104px); }
+.fl-end { align-items: center; }
+.fl-open h1, .fl-name { margin: 0; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-size: clamp(42px, 6.4vw, 92px); text-wrap: balance; color: var(--fl-ink); font-family: inherit; }
+.fl-eyebrow { margin: 0 0 14px; font-size: 14.5px; font-weight: 500; color: var(--fl-soft); text-wrap: balance; }
+.fl-lede { margin: 18px auto 0; max-width: 620px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: var(--fl-soft); text-wrap: balance; }
+.fl-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.fl-end img { display: block; margin: 0 auto 22px; }
+.fl .fl-scroll { position: absolute; bottom: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 16px; font-size: 15px; font-weight: 500; color: var(--fl-soft); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .5s, color .15s; }
+.fl .fl-scroll:hover { color: var(--fl-ink); }
+.fl.is-over .fl-scroll { opacity: 1; visibility: visible; }
+.fl-scroll svg { width: 22px; height: 22px; animation: fl-nudge 1.8s ease-in-out infinite; }
+@keyframes fl-nudge { 0%, 55%, 100% { transform: none; } 28% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .fl-scroll svg { animation: none; } }
+@media (max-height: 700px) { .fl-end { padding-bottom: 52px; } .fl-end img { width: 96px; height: 96px; margin-bottom: 14px; } }
+.fl .fl-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 9px; background: #fff; color: #15171c; font-size: 15.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.fl .fl-btn:hover { background: #e6e9f2; }
+.fl .fl-btn.is-quiet { background: transparent; color: var(--fl-ink); box-shadow: inset 0 0 0 1px var(--fl-line); }
+.fl .fl-btn.is-quiet:hover { background: rgb(255 255 255 / .1); }
+.fl .fl-btn.is-small { min-height: 38px; padding: 0 15px; font-size: 14px; }
+
+/* play, chapters, and the one thing to do */
+.fl-bar { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 14px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px 24px 14px; }
+.fl-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; }
+.fl-play:hover { background: rgb(255 255 255 / .24); }
+.fl-play svg { width: 16px; height: 16px; fill: currentColor; }
+.fl-now { display: none; }
+.fl-chapters { flex: 1; min-width: 0; display: flex; gap: 6px; }
+.fl-chapters button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--fl-soft); font: 500 13px/1.2 var(--fl-font); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.fl-chapters span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-chapters button:hover, .fl-chapters button[aria-current] { color: #fff; }
+.fl-chapters button[aria-current] { font-weight: 650; }
+.fl-chapters i { display: block; height: 3px; border-radius: 2px; background: var(--fl-line); overflow: hidden; }
+.fl-chapters i b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.fl :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.fl-play:focus-visible { border-radius: 50%; }
+@media (max-width: 1100px) { .fl-now { display: block; flex: none; width: 104px; font-size: 13.5px; font-weight: 600; } .fl-chapters span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } .fl-chapters { gap: 4px; } }
+@media (max-width: 719px) {
+  .fl-say { height: 130px; } .fl-say p { height: 100px; gap: 10px; left: 16px; right: 16px; flex-direction: column; justify-content: center; font-size: 20px; }
+  .fl-bar { padding: 6px 14px 10px; gap: 10px; flex-wrap: wrap; } .fl-chapters { order: 3; flex-basis: 100%; } .fl-chapters button { min-height: 24px; } .fl-now { flex: 1; width: auto; }
+  .fl-lede { margin-top: 12px; } .fl-acts { margin-top: 18px; } .fl-end img { width: 112px; height: 112px; }
+}

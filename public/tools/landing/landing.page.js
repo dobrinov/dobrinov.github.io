@@ -47,7 +47,7 @@ export default {
     steps: [
       { title: 'Describe the page', cmd: 'export default { name, hero, features, install }', body: 'The headline, the hero run, each feature with its screen, the facts and the install steps, in one object.' },
       { title: 'Pick screens from the kit', cmd: "{ kind: 'terminal', lines: [ … ] }", body: 'Lists, terminals, Gantt charts, boards, tables, chats, stats, documents, grids, windows and splits, each from a few fields.' },
-      { title: 'Draw it', cmd: "showcase('#page', page)", body: 'One call fills the element: top bar, hero, three moves, features, facts, install and more tools.' },
+      { title: 'Draw it', cmd: "showcase('#page', page)", body: 'One call fills the element: hero, three moves, features, facts, install and more tools.' },
     ],
   },
   features: {
@@ -60,7 +60,7 @@ export default {
         body: 'A Showcase page is a single definition: name, accent, hero, how it works, features, facts, install, more tools. No markup to keep in sync.',
         ask: "showcase('#page', page)",
         screen: { kind: 'doc', title: 'jsonme.page.js', lines: [{ code: DEFINITION }] },
-        did: 'Top bar, hero, three moves, features, facts and install, drawn from that one object.',
+        did: 'Hero, three moves, features, facts and install, drawn from that one object.',
       },
       {
         title: 'The hero shows a run',
@@ -104,7 +104,7 @@ export default {
       },
       {
         title: 'Install, one click from anywhere',
-        body: 'Install is in the top bar and in the hero. Each step carries its command with a Copy button, and platform tabs open on the visitor’s system.',
+        body: 'Install is one click away, in the hero. Each step carries its command with a Copy button, and platform tabs open on the visitor’s system.',
         ask: 'Click Copy.', askMono: false, askWho: 'Visitor',
         screen: { kind: 'doc', title: '#install', lines: [
           { tag: '1', text: 'Copy the template' },
